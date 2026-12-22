@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modul Pembelajaran Interaktif Pengantar Ekonomi Makro Pasca-UTS (Pertemuan 9–15): Perekonomian Terbuka 4 Sektor, Moneter, Inflasi, Pengangguran, Fiskal & APBN, Pertumbuhan Ekonomi, dan Siklus Bisnis — Prodi S-1 Manajemen Bisnis Syariah, FEBI UIN Antasari Banjarmasin.">
+  <title>Pengantar Ekonomi Makro — Modul Interaktif Pasca-UTS (Pertemuan 9–15)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — ELEVATED CHARTER ACADEMIC PALETTE (LIGHT & DARK)
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #f7f4ec;
+      --surface: #fffdf8;
+      --surface-alt: #f0eadc;
+      --surface-high: #e4dcc8;
+      --ink: #1a1e26;
+      --ink-muted: #4f5565;
+      --outline: #b08d57;
+      --outline-soft: #d9cfb8;
+
+      --navy: #14213d;
+      --navy-deep: #0f1b33;
+      --on-navy: #f7f4ec;
+      --navy-container: #e4e8f1;
+      --navy-brass: #d9bd8c;
+      --navy-muted: #cfd6e4;
+
+      --emerald: #2d5a4a;
+      --emerald-soft: rgba(45, 90, 74, 0.1);
+      --gold-dark: #8a6a35;
+      --crimson: #9b2c2c;
+      --crimson-soft: rgba(155, 44, 44, 0.09);
+
+      --data-1: #14213d;
+      --data-2: #b08d57;
+      --data-3: #2d5a4a;
+      --data-4: #9b2c2c;
+      --data-5: #527196;
+
+      --font-serif: 'Libre Caslon Text', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --radius: 6px;
+      --radius-lg: 10px;
+      --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.05);
+      --shadow-md: 0 8px 24px rgba(20, 33, 61, 0.09);
+      --shadow-pop: 0 16px 40px rgba(15, 27, 51, 0.18);
+      --brass-rule: 2.5px solid var(--outline);
+      --hairline: 1px solid var(--outline-soft);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1320;
+      --surface: #141c2e;
+      --surface-alt: #1b253b;
+      --surface-high: #23304c;
+      --ink: #edeae2;
+      --ink-muted: #a6b0c3;
+      --outline: #c9a66b;
+      --outline-soft: #2c3a57;
+
+      --navy: #0a101d;
+      --navy-deep: #070c16;
+      --on-navy: #f3efe6;
+      --navy-container: #1f2d47;
+      --navy-brass: #dfc088;
+      --navy-muted: #b8c2d6;
+
+      --emerald: #4da383;
+      --emerald-soft: rgba(77, 163, 131, 0.14);
+      --gold-dark: #d4b072;
+      --crimson: #e06c6c;
+      --crimson-soft: rgba(224, 108, 108, 0.14);
+
+      --data-1: #7ea3db;
+      --data-2: #d4b072;
+      --data-3: #4da383;
+      --data-4: #e06c6c;
+      --data-5: #9fb3d6;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       2. BASE & LAYOUT
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 0.93rem + 0.15vw, 1.02rem);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    :focus-visible { outline: 2px solid var(--outline); outline-offset: 2px; }
+
+    /* Reading Progress Bar */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--outline), #e6c88a);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Glassmorphic Navbar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: var(--hairline);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .nav-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--outline);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.18rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .toc-link {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 0.42rem 0.58rem;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: all 0.18s var(--ease);
+    }
+    .toc-link:hover { color: var(--ink); background: var(--surface-alt); }
+    .toc-link.active { color: var(--on-navy); background: var(--navy); }
+    [data-theme="dark"] .toc-link.active { color: #0d1320; background: var(--outline); }
+
+    .nav-tools { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+    .icon-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--outline-soft);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.18s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--outline); background: var(--surface-alt); }
+    .icon-btn.active-toggle {
+      border-color: var(--outline);
+      background: color-mix(in srgb, var(--outline) 14%, var(--surface));
+      color: var(--gold-dark);
+    }
+
+    /* ==========================================================================
+       3. HERO HEADER — ARCHITECTURAL CHARTER
+       ========================================================================== */
+    .hero-band {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1c2e54 100%);
+      color: var(--on-navy);
+      padding: clamp(2.4rem, 5vw, 4rem) 1.25rem clamp(2rem, 4vw, 3.2rem);
+      border-bottom: 3px solid var(--outline);
+      overflow: hidden;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      pointer-events: none;
+      background-image: radial-gradient(var(--navy-brass) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .hero-inner { position: relative; max-width: 1140px; margin: 0 auto; }
+    .hero-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-brass);
+      margin-bottom: 0.9rem;
+    }
+    .hero-badge {
+      padding: 0.2rem 0.55rem;
+      border: 1px solid rgba(217, 189, 140, 0.5);
+      border-radius: 4px;
+      background: rgba(217, 189, 140, 0.1);
+    }
+    .hero-band h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 1.35rem + 2.5vw, 3.2rem);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin: 0 0 1.1rem;
+      max-width: 28ch;
+      color: #ffffff;
+    }
+    .hero-rule { border: 0; border-top: 1px solid rgba(217, 189, 140, 0.35); margin: 1.15rem 0; }
+    .hero-lede {
+      color: var(--navy-muted);
+      font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.12rem);
+      line-height: 1.65;
+      max-width: 74ch;
+      margin: 0 0 1.5rem;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.7rem; }
+    .btn-gold {
+      min-height: 44px;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--outline);
+      background: var(--outline);
+      color: #0f1b33;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease), filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost-light {
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(217, 189, 140, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f7f4ec;
+      font-weight: 500;
+      font-size: 0.875rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost-light:hover { background: rgba(217, 189, 140, 0.16); border-color: var(--navy-brass); }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 1rem 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(217, 189, 140, 0.3);
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--navy-brass);
+    }
+    .meta-val { font-size: 0.89rem; color: #f7f4ec; }
+
+    /* ==========================================================================
+       4. MAIN PAGE GRID & COMPONENTS
+       ========================================================================== */
+    .page-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 5rem;
+      display: grid;
+      gap: 3.25rem;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Figure Cards */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 1.1rem;
+    }
+    .figure-card {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .figure-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .figure-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .figure-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+      line-height: 1.15;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-delta { font-size: 0.81rem; font-weight: 600; color: var(--gold-dark); margin-top: 0.15rem; }
+    .figure-delta.positive { color: var(--emerald); }
+    .figure-delta.negative { color: var(--crimson); }
+
+    /* Section Header */
+    .section-block { display: grid; gap: 1.5rem; }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: 1rem;
+      border-bottom: var(--hairline);
+      padding-bottom: 0.85rem;
+    }
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin: 0 0 0.35rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--ink);
+    }
+    .section-sub { color: var(--ink-muted); margin: 0.5rem 0 0; max-width: 76ch; font-size: 0.94rem; }
+
+    /* Editorial Split & Cards */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: start;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: 1.15rem;
+    }
+    .prose-col { display: grid; gap: 0.95rem; }
+    .prose-col p { margin: 0; }
+    .prose-col h3, .subhead-caslon {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.26rem);
+      color: var(--ink);
+      margin: 0.45rem 0 0;
+    }
+
+    .side-note {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 0.7rem;
+    }
+    .side-note-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      margin: 0;
+    }
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--outline);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .clean-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+    .clean-list li::marker { color: var(--outline); font-weight: 700; }
+
+    /* Leaf Panels */
+    .leaf-panel {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 1.05rem;
+    }
+    .panel-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem 1rem;
+      border-bottom: var(--hairline);
+      padding-bottom: 0.75rem;
+    }
+    .panel-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.16rem, 1.02rem + 0.45vw, 1.45rem);
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Stamps & Badges */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.24rem 0.58rem;
+      border: 1px solid var(--outline);
+      border-radius: 4px;
+      color: var(--gold-dark);
+      background: color-mix(in srgb, var(--outline) 8%, transparent);
+    }
+    .stamp.navy { border-color: var(--navy); color: var(--ink); background: var(--navy-container); }
+    .stamp.positive { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+    .stamp.error { border-color: var(--crimson); color: var(--crimson); background: var(--crimson-soft); }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.16s var(--ease);
+    }
+    .btn-primary { background: var(--navy); color: var(--on-navy); border: 1px solid var(--navy); }
+    [data-theme="dark"] .btn-primary { background: var(--outline); color: #0d1320; border-color: var(--outline); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--outline-soft); }
+    .btn-secondary:hover { border-color: var(--outline); background: var(--surface-alt); }
+
+    /* ==========================================================================
+       5. NON-INTRUSIVE INLINE FOOTNOTE / GLOSSARY SYSTEM
+       ========================================================================== */
+    .term-ref {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0 1px;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline;
+      text-align: left;
+      border-bottom: 1.5px dotted var(--outline);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .term-ref:hover, .term-ref:focus-visible {
+      background-color: color-mix(in srgb, var(--outline) 16%, transparent);
+      border-bottom-style: solid;
+      border-radius: 2px;
+    }
+    .term-ref sup {
+      font-size: 0.66em;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-left: 1px;
+      vertical-align: super;
+      line-height: 0;
+    }
+    body.footnotes-minimal .term-ref { border-bottom-color: transparent; }
+    body.footnotes-minimal .term-ref:hover { border-bottom-color: var(--outline); }
+    body.footnotes-minimal .term-ref sup { opacity: 0.45; }
+
+    .footnote-popover {
+      position: fixed;
+      z-index: 1200;
+      width: min(375px, calc(100vw - 24px));
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.98);
+      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+    .footnote-popover.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .pop-close {
+      background: none;
+      border: 0;
+      color: var(--ink-muted);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }
+    .pop-close:hover { background: var(--surface-alt); color: var(--ink); }
+    .pop-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.02rem; margin: 0.2rem 0 0.12rem; color: var(--ink); }
+    .pop-exp { font-size: 0.79rem; font-weight: 600; color: var(--gold-dark); margin: 0 0 0.4rem; }
+    .pop-desc { font-size: 0.87rem; line-height: 1.55; color: var(--ink-muted); margin: 0 0 0.7rem; }
+    .pop-link {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--emerald);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      background: var(--emerald-soft);
+    }
+    .pop-link:hover { text-decoration: underline; }
+
+    .return-pill {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 1100;
+      background: var(--navy);
+      color: var(--on-navy);
+      border: 1.5px solid var(--outline);
+      border-radius: 999px;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-pop);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+    }
+    .return-pill.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 950;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--outline);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: all 0.2s var(--ease);
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--navy); color: var(--on-navy); }
+
+    /* ==========================================================================
+       6. INTERACTIVE WORKBENCHES, TABLES, SVG, CALCULATORS, QUIZ, GLOSSARY
+       ========================================================================== */
+    .diagnostic-output {
+      background: var(--bg);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: 0.85rem;
+      padding-top: 0.8rem;
+      border-top: var(--hairline);
+    }
+    .kv-item { display: grid; gap: 0.2rem; align-content: start; }
+    .kv-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .kv-value { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+
+    /* Tables & Filters */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--outline-soft);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--outline); color: var(--ink); }
+    .pill-btn.active { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+    [data-theme="dark"] .pill-btn.active { background: var(--outline); color: #0d1320; border-color: var(--outline); }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table.charter-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+    table.charter-table thead th {
+      background: var(--surface-high);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.8rem 0.9rem;
+      border-bottom: var(--brass-rule);
+      color: var(--ink);
+    }
+    table.charter-table tbody td {
+      padding: 0.8rem 0.9rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.charter-table tbody tr:hover { background: var(--surface-alt); }
+    .col-dimmed { opacity: 0.32; transition: opacity 0.2s ease; }
+
+    /* Stepper Tabs */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: 0.5rem;
+    }
+    .step-tab {
+      min-height: 48px;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 0.15rem;
+      align-content: start;
+      color: var(--ink);
+      transition: all 0.16s var(--ease);
+    }
+    .step-tab:hover { background: var(--surface-alt); border-color: var(--outline); }
+    .step-tab.active { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+    [data-theme="dark"] .step-tab.active { background: var(--outline); color: #0d1320; border-color: var(--outline); }
+    .step-num { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-dark); }
+    .step-tab.active .step-num { color: var(--navy-brass); }
+    [data-theme="dark"] .step-tab.active .step-num { color: #1a1e26; }
+    .step-title { font-size: 0.83rem; font-weight: 600; line-height: 1.3; }
+
+    /* SVG Diagrams */
+    .diagram-svg { width: 100%; height: auto; display: block; }
+    .svg-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .svg-node:hover { opacity: 0.85; }
+    .svg-hint {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--outline);
+      padding: 0.7rem 0.95rem;
+      border-radius: 4px;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    /* Charts */
+    .chart-box { position: relative; min-height: 300px; width: 100%; }
+
+    /* Inputs & Calculators */
+    .charter-textarea, .charter-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      padding: 0.55rem 0.75rem;
+    }
+    .charter-textarea:focus, .charter-input:focus { border-color: var(--outline); outline: none; }
+    .calc-input-sm {
+      width: 100%;
+      min-width: 82px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--outline-soft);
+      border-radius: 4px;
+      padding: 0.35rem 0.5rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .calc-input-sm:focus { border-color: var(--outline); outline: none; }
+    input[type="range"] { width: 100%; accent-color: var(--outline); cursor: pointer; }
+
+    /* Timer */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+    }
+    .timer-display {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .timer-display.urgent { color: var(--crimson); }
+
+    /* Checklist */
+    .progress-track { height: 7px; background: var(--surface-high); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--emerald); width: 0%; transition: width 0.25s var(--ease); }
+    .check-list { display: grid; gap: 0.5rem; }
+    .check-item {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.89rem;
+    }
+    .check-item:hover { background: var(--surface-alt); }
+    .check-item.checked { background: var(--emerald-soft); border-color: var(--emerald); }
+    .check-item input[type="checkbox"] { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--emerald); cursor: pointer; }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.15rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+    .quiz-q { font-weight: 600; color: var(--ink); margin: 0; }
+    .quiz-opts { display: grid; gap: 0.4rem; }
+    .quiz-opt {
+      text-align: left;
+      padding: 0.58rem 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--outline-soft);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.87rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--outline); background: var(--surface-alt); }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--crimson); background: var(--crimson-soft); }
+    .quiz-rationale {
+      font-size: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--outline);
+      display: none;
+    }
+    .quiz-rationale.show { display: block; }
+
+    /* Glossary */
+    .glossary-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
+    .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 0.85rem; }
+    .gloss-card {
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      display: grid;
+      gap: 0.32rem;
+      align-content: start;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .gloss-card.pulse-highlight {
+      border-color: var(--outline);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--outline) 35%, transparent);
+    }
+    .gloss-term { font-family: var(--font-serif); font-weight: 700; font-size: 0.98rem; color: var(--ink); margin: 0; }
+    .gloss-exp { font-size: 0.77rem; font-weight: 600; color: var(--gold-dark); }
+    .gloss-desc { font-size: 0.85rem; color: var(--ink-muted); margin: 0; line-height: 1.55; }
+
+    /* Collapsible References */
+    details.charter-details {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    details.charter-details summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      list-style: none;
+    }
+    details.charter-details summary::-webkit-details-marker { display: none; }
+    .bib-list { margin: 0.8rem 0 0; padding-left: 1.3rem; display: grid; gap: 0.45rem; font-size: 0.88rem; }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .status-inline { font-size: 0.83rem; color: var(--emerald); font-weight: 600; }
+
+    .site-footer {
+      border-top: var(--brass-rule);
+      background: var(--surface);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .reveal-section { opacity: 0; transform: translateY(14px); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); }
+    .reveal-section.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .editorial-split { grid-template-columns: 1fr; }
+      .nav-brand span.brand-text { display: none; }
+    }
+    @media (max-width: 640px) {
+      .footnote-popover { left: 12px !important; right: 12px !important; top: auto !important; bottom: 12px !important; width: auto; }
+    }
+    @media print {
+      .sticky-nav, .reading-progress, .hero-cta-row, .back-to-top, .return-pill, .footnote-popover, .timer-bar button, .action-bar button { display: none !important; }
+      body { background: #fff; color: #000; }
+      .leaf-panel, .figure-card, .side-note { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="sticky-nav" aria-label="Navigasi Utama Modul">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">PEM · P9–P15</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#p9" class="toc-link active">P9 · 4 Sektor</a>
+        <a href="#p10" class="toc-link">P10 · Moneter</a>
+        <a href="#p11" class="toc-link">P11 · Inflasi</a>
+        <a href="#p12" class="toc-link">P12 · Pengangguran</a>
+        <a href="#p13" class="toc-link">P13 · Fiskal &amp; APBN</a>
+        <a href="#p14" class="toc-link">P14 · Pertumbuhan</a>
+        <a href="#p15" class="toc-link">P15 · Siklus Bisnis</a>
+        <a href="#kuis" class="toc-link">Kuis</a>
+        <a href="#glosarium" class="toc-link">Glosarium</a>
+        <a href="#referensi" class="toc-link">Referensi</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="icon-btn active-toggle" id="btn-toggle-footnotes" onclick="toggleFootnoteHighlight()" title="Tampilkan atau samarkan sorotan catatan kaki">
+          <span>ᵃ Catatan Kaki</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" onclick="toggleTheme()" aria-label="Ganti mode terang atau malam">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Band -->
+  <header id="top" class="hero-band">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">
+        <span class="hero-badge">Pengantar Ekonomi Makro · 3 SKS · Semester 3</span>
+        <span>Materi Pasca-UTS · Pertemuan 9 sampai 15</span>
+      </div>
+      <h1>Modul Interaktif Ekonomi Makro: Pertemuan 9 sampai 15</h1>
+      <hr class="hero-rule">
+      <p class="hero-lede">
+        Belajar ekonomi makro tidak harus rumit! Modul interaktif ini merangkum <strong>7 pertemuan Pasca-UTS</strong> secara runtut—mulai dari <strong>Pertemuan 9 (Perekonomian Terbuka 4 Sektor)</strong> hingga <strong>Pertemuan 15 (Siklus Bisnis &amp; Mitigasi Resesi)</strong>—dengan bahasa sederhana, analogi keseharian, data resmi BPS/BI/UNDP 2025–2026, kalkulator langsung, serta integrasi nilai <button type="button" class="term-ref" data-term="maqashid" style="color: #fff;">Maqashid Syariah</button>.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#p9" class="btn-gold">Mulai dari Pertemuan 9 ↓</a>
+        <a href="#calc-4sektor" class="btn-ghost-light">Kalkulator 4 Sektor</a>
+        <a href="#kuis" class="btn-ghost-light">Kuis 14 Soal</a>
+        <a href="#glosarium" class="btn-ghost-light">Glosarium (58 Istilah)</a>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span class="meta-label">Institusi</span>
+          <span class="meta-val">Prodi Manajemen Bisnis Syariah FEBI UIN Antasari Banjarmasin</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Cakupan</span>
+          <span class="meta-val">Pertemuan 9–15 · Sub-CPMK 6 &amp; Sub-CPMK 8–13</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Pendekatan</span>
+          <span class="meta-val">Bahasa Sederhana, Analogi Keseharian &amp; Integrasi Maqashid Syariah</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Fitur</span>
+          <span class="meta-val">Simulator, Grafik Data BPS/BI/UNDP 2025–2026 &amp; Kuis 14 Soal</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- 4 KPI Figure Cards -->
+    <section class="figure-row" aria-label="Ringkasan Indikator Makroekonomi Utama">
+      <article class="figure-card">
+        <span class="figure-kicker">Neraca Dagang 2025</span>
+        <span class="figure-value">+US$41,05 M</span>
+        <span class="figure-delta positive">Ekspor US$282,91 M vs Impor US$241,86 M</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-kicker">BI-Rate Okt 2026</span>
+        <span class="figure-value">5,75%</span>
+        <span class="figure-delta">DF naik 5,00% + GWM turun 200 bps</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-kicker">TPT Agu 2026</span>
+        <span class="figure-value">4,75%</span>
+        <span class="figure-delta">7,38 jt penganggur · 57,93% informal</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-kicker">Belanja APBN 2026</span>
+        <span class="figure-value">Rp3.842,7 T</span>
+        <span class="figure-delta negative">Defisit Ekspansif 2,68% PDB</span>
+      </article>
+    </section>
+
+    <!-- ========================================================================
+         PERTEMUAN 9 (#p9): KESEIMBANGAN PEREKONOMIAN TERBUKA EMPAT SEKTOR
+         ======================================================================== -->
+    <section id="p9" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Pertemuan 9 · Sub-CPMK 6</p>
+        <h2>Keseimbangan Perekonomian Terbuka Empat Sektor: Ekspor, Impor &amp; Angka Pengganda</h2>
+        <p class="section-sub">
+          Di dunia nyata, tidak ada negara yang hidup sendirian (<button type="button" class="term-ref" data-term="ekonomi-terbuka">perekonomian terbuka</button>). Karena tiap negara punya keunggulan berbeda, kita berdagang dengan luar negeri—membentuk <strong>4 Sektor</strong>: Rumah Tangga, Perusahaan, Pemerintah, dan Luar Negeri. <span style="font-size:0.83rem; color:var(--gold-dark);">Tip: klik kata bergaris titik emas untuk catatan kaki instan.</span>
+        </p>
+      </div>
+
+      <!-- Diagram SVG Interaktif Circular Flow 4 Sektor -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Diagram Interaktif: Aliran Melingkar (Circular Flow) 4 Sektor</h3>
+          <span class="stamp">Klik kotak atau panah untuk penjelasan sederhana</span>
+        </div>
+        <svg class="diagram-svg" viewBox="0 0 880 290" role="img" aria-label="Diagram Aliran Melingkar Perekonomian Terbuka 4 Sektor">
+          <defs>
+            <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--emerald)"/></marker>
+            <marker id="arr-cr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--crimson)"/></marker>
+            <marker id="arr-gd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--outline)"/></marker>
+          </defs>
+
+          <!-- 4 Pelaku Ekonomi -->
+          <g class="svg-node" onclick="selectFlowNode(0)">
+            <rect x="40" y="105" width="185" height="75" rx="8" fill="var(--navy)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="132" y="138" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1. RUMAH TANGGA</text>
+            <text x="132" y="158" text-anchor="middle" fill="var(--navy-brass)" font-size="10.5">Konsumsi (Cdn), S, T, M</text>
+          </g>
+          <g class="svg-node" onclick="selectFlowNode(1)">
+            <rect x="655" y="105" width="185" height="75" rx="8" fill="var(--navy)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="747" y="138" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2. PERUSAHAAN</text>
+            <text x="747" y="158" text-anchor="middle" fill="var(--navy-brass)" font-size="10.5">Produksi PDB (Y) · Terima I, G, X</text>
+          </g>
+          <g class="svg-node" onclick="selectFlowNode(2)">
+            <rect x="345" y="14" width="190" height="58" rx="8" fill="var(--surface-high)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="440" y="39" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">3. PEMERINTAH</text>
+            <text x="440" y="57" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5">Pajak (T) vs Belanja (G)</text>
+          </g>
+          <g class="svg-node" onclick="selectFlowNode(3)">
+            <rect x="345" y="218" width="190" height="58" rx="8" fill="var(--surface-high)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="440" y="243" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">4. LUAR NEGERI</text>
+            <text x="440" y="261" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5">Ekspor (X) vs Impor (M)</text>
+          </g>
+
+          <!-- Aliran Tengah -->
+          <path d="M 225 130 L 650 130" fill="none" stroke="var(--outline)" stroke-width="2.5" marker-end="url(#arr-gd)"/>
+          <text x="440" y="122" text-anchor="middle" fill="var(--gold-dark)" font-size="11" font-weight="700">Belanja Barang Dalam Negeri (Cdn)</text>
+          <path d="M 655 156 L 230 156" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-gd)"/>
+          <text x="440" y="174" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5">Pendapatan Faktor Produksi (Gaji, Sewa, Bagi Hasil, Laba = Y)</text>
+
+          <!-- Bocoran (Leakage: S, T, M) -> Merah -->
+          <g class="svg-node" onclick="selectFlowNode(4)">
+            <path d="M 132 105 L 132 43 L 340 43" fill="none" stroke="var(--crimson)" stroke-width="2.5" marker-end="url(#arr-cr)"/>
+            <path d="M 132 180 L 132 247 L 340 247" fill="none" stroke="var(--crimson)" stroke-width="2.5" marker-end="url(#arr-cr)"/>
+            <rect x="148" y="26" width="165" height="22" rx="4" fill="var(--crimson-soft)"/>
+            <text x="230" y="41" text-anchor="middle" fill="var(--crimson)" font-size="10.5" font-weight="700">BOCORAN: Tabungan (S) + Pajak (T)</text>
+            <rect x="148" y="230" width="165" height="22" rx="4" fill="var(--crimson-soft)"/>
+            <text x="230" y="245" text-anchor="middle" fill="var(--crimson)" font-size="10.5" font-weight="700">BOCORAN: Belanja Impor (M)</text>
+          </g>
+
+          <!-- Suntikan (Injection: I, G, X) -> Hijau -->
+          <g class="svg-node" onclick="selectFlowNode(5)">
+            <path d="M 535 43 L 747 43 L 747 100" fill="none" stroke="var(--emerald)" stroke-width="2.5" marker-end="url(#arr-em)"/>
+            <path d="M 535 247 L 747 247 L 747 185" fill="none" stroke="var(--emerald)" stroke-width="2.5" marker-end="url(#arr-em)"/>
+            <rect x="558" y="26" width="175" height="22" rx="4" fill="var(--emerald-soft)"/>
+            <text x="645" y="41" text-anchor="middle" fill="var(--emerald)" font-size="10.5" font-weight="700">SUNTIKAN: Investasi (I) + Belanja (G)</text>
+            <rect x="558" y="230" width="175" height="22" rx="4" fill="var(--emerald-soft)"/>
+            <text x="645" y="245" text-anchor="middle" fill="var(--emerald)" font-size="10.5" font-weight="700">SUNTIKAN: Penerimaan Ekspor (X)</text>
+          </g>
+        </svg>
+        <div class="svg-hint" id="flow-hint">Klik salah satu pelaku ekonomi atau panah Suntikan (Hijau) / Bocoran (Merah) di atas untuk melihat perannya.</div>
+      </div>
+
+      <!-- Analogi Ember Air 4 Sektor + Rumus -->
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3>Analogi “Ember Air 4 Sektor”: Suntikan vs. Bocoran</h3>
+          <p>
+            Bayangkan pendapatan nasional (<strong>Y</strong>) seperti air di dalam ember. Air bertambah lewat <strong>3 Keran <button type="button" class="term-ref" data-term="injection">Suntikan (J)</button></strong>: Investasi (<strong>I</strong>), Belanja Pemerintah (<strong>G</strong>), dan <strong>Ekspor (X)</strong>—karena pembeli luar negeri mengalirkan uang masuk! Sebaliknya, air keluar lewat <strong>3 Lubang <button type="button" class="term-ref" data-term="leakage">Bocoran (W)</button></strong>: Tabungan (<strong>S</strong>), Pajak Bersih (<strong>T</strong>), dan <strong>Impor (M)</strong>—karena uang mengalir keluar negeri.
+          </p>
+          <ul class="clean-list" style="font-size:0.9rem;">
+            <li><strong><button type="button" class="term-ref" data-term="ekspor-otonom">Ekspor Otonom (X = X₀)</button>:</strong> Garis datar; ditentukan daya beli negara mitra, mutu produk, sertifikasi halal, dan kurs—bukan oleh pendapatan kita sendiri.</li>
+            <li><strong>Impor Endogen (M = M₀ + mY):</strong> Terdiri dari impor wajib/otonom (<strong>M₀</strong>) ditambah impor yang naik saat kita makin kaya (<strong>mY</strong>), di mana <strong>m</strong> adalah <button type="button" class="term-ref" data-term="mpm">MPM</button>.</li>
+            <li><strong><button type="button" class="term-ref" data-term="net-export">Ekspor Bersih (NX = X − M)</button>:</strong> Jika X &gt; M disebut <strong>Surplus</strong>; X &lt; M disebut <strong>Defisit</strong>; dan <button type="button" class="term-ref" data-term="ytb">Titik Impas Perdagangan (Y_TB)</button> terjadi saat <strong>Y = (X₀ − M₀) / m</strong>.</li>
+          </ul>
+          <div class="formula-box" style="font-size:0.95rem;">
+            <strong>Syarat Keseimbangan: &nbsp; Y = C + I + G + (X − M) &nbsp; ⇔ &nbsp; I + G + X = S + T + M</strong><br>
+            <span style="font-family:var(--font-sans); font-size:0.84rem; color:var(--ink-muted);">
+              • Pajak Tetap (t = 0): &nbsp; <strong>Y* = [ a − b(Tx − Tr) + I₀ + G₀ + X₀ − M₀ ] ÷ (1 − b + m)</strong><br>
+              • Pajak Proporsional (Tx = T₀ + tY): &nbsp; <strong>Y* = [ a − b(T₀ − Tr₀) + I₀ + G₀ + X₀ − M₀ ] ÷ [ 1 − b(1 − t) + m ]</strong>
+            </span>
+          </div>
+        </div>
+
+        <aside class="side-note">
+          <p class="side-note-title">Mengapa Multiplier Terbuka Lebih Kecil?</p>
+          <p style="margin:0; font-size:0.86rem;">
+            Pada ekonomi terbuka, rumus pengganda menjadi <strong>k = 1 / [1 − b(1 − t) + m]</strong>. Kurva AE 4 sektor lebih landai daripada 3 sektor karena ada bocoran impor (<strong>+m</strong>). Namun, bersama pajak proporsional (<em>t</em>), keduanya bekerja sebagai <button type="button" class="term-ref" data-term="automatic-stabilizer"><em>Automatic Stabilizer</em></button> yang menahan kejatuhan PDB saat krisis!
+          </p>
+          <div class="table-wrap" style="margin-top:0.3rem;">
+            <table class="charter-table" style="font-size:0.78rem;">
+              <thead><tr><th>Multiplier</th><th>3 Sektor</th><th>4 Sektor (Tetap)</th><th>4 Sektor (Prop.)</th></tr></thead>
+              <tbody>
+                <tr><td>ΔI, ΔG, ΔX</td><td>1/(1−b)</td><td>1/(1−b+m)</td><td>1/[1−b(1−t)+m]</td></tr>
+                <tr><td>ΔM₀</td><td>—</td><td>−1/(1−b+m)</td><td>−1/[1−b(1−t)+m]</td></tr>
+                <tr><td>ΔTx / ΔT₀</td><td>−b/(1−b)</td><td>−b/(1−b+m)</td><td>−b/[1−b(1−t)+m]</td></tr>
+                <tr><td>ΔTr</td><td>b/(1−b)</td><td>b/(1−b+m)</td><td>b/[1−b(1−t)+m]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Paradoks Impor Produktif, Kalsel & Halal Value Chain -->
+      <div class="three-col">
+        <div class="side-note">
+          <p class="side-note-title">1. <button type="button" class="term-ref" data-term="impor-produktif">Paradoks Impor Produktif</button></p>
+          <p style="margin:0; font-size:0.85rem;">Meski impor bertanda minus (−M) di rumus, data BPS Juli 2026 menunjukkan <strong>&gt;91% impor RI adalah barang produktif</strong>: 71,90% bahan baku/penolong &amp; 19,55% barang modal (konsumsi cuma 8,59%). Memotong impor bahan baku drastis tanpa substitusi lokal justru mematikan pabrik domestik!</p>
+        </div>
+        <div class="side-note">
+          <p class="side-note-title">2. Konteks Lokal Kalimantan Selatan</p>
+          <p style="margin:0; font-size:0.85rem;">BPS Kalsel (Juni 2026): Ekspor Kalsel <strong>US$1.051,38 jt</strong> vs Impor <strong>US$181,34 jt</strong> → surplus <strong>US$870,04 jt</strong> dalam 1 bulan (Jan–Jun 2026 surplus <strong>US$4.461,79 jt</strong>). Hilirisasi di daerah penting agar <em>multiplier</em> dinikmati masyarakat lokal.</p>
+        </div>
+        <div class="side-note">
+          <p class="side-note-title">3. Peluang <button type="button" class="term-ref" data-term="halal-value-chain">Halal Value Chain</button></p>
+          <p style="margin:0; font-size:0.85rem;">Ekspor produk halal RI mencapai <strong>US$42,33 M</strong> vs impor <strong>US$11,10 M</strong> (surplus <strong>US$31,23 M</strong>). Pengembangan industri halal berpotensi mendongkrak PDB RI sebesar <strong>US$5,1 M (~Rp72,9 T/tahun)</strong>.</p>
+        </div>
+      </div>
+
+      <!-- KALKULATOR & SIMULATOR 4 SEKTOR -->
+      <div id="calc-4sektor" class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Kalkulator &amp; Simulator Keseimbangan Perekonomian 4 Sektor</h3>
+          <span class="stamp positive">4 Preset Kasus BPS atau Ubah Angka Bebas</span>
+        </div>
+        <div class="filter-pills" id="preset-4s-btns">
+          <button type="button" class="pill-btn active" onclick="loadPreset4Sektor(0, this)">1. Kasus 1 Baseline (Tw II-2026 · Rp T)</button>
+          <button type="button" class="pill-btn" onclick="loadPreset4Sektor(1, this)">2. Kasus 1 Surplus Halal (ΔX+120, ΔM₀−30)</button>
+          <button type="button" class="pill-btn" onclick="loadPreset4Sektor(2, this)">3. Kasus 2 Baseline 2025 (Pajak Prop. · M US$)</button>
+          <button type="button" class="pill-btn" onclick="loadPreset4Sektor(3, this)">4. Kasus 2 Guncangan Migas (ΔX−15, ΔM₀+40)</button>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap:0.6rem;">
+          <div><label class="kv-label">Konsumsi (a)</label><input type="number" class="calc-input-sm" id="s4-a" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">MPC (b)</label><input type="number" step="0.05" class="calc-input-sm" id="s4-b" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">Pajak Tetap (T₀)</label><input type="number" class="calc-input-sm" id="s4-t0" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">Tarif Pajak (t)</label><input type="number" step="0.05" class="calc-input-sm" id="s4-t" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">Transfer (Tr)</label><input type="number" class="calc-input-sm" id="s4-tr" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">Investasi (I₀)</label><input type="number" class="calc-input-sm" id="s4-i" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">Pemerintah (G₀)</label><input type="number" class="calc-input-sm" id="s4-g" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">Ekspor (X₀)</label><input type="number" class="calc-input-sm" id="s4-x" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">Impor Otonom (M₀)</label><input type="number" class="calc-input-sm" id="s4-m0" oninput="calc4Sektor()"></div>
+          <div><label class="kv-label">MPM (m)</label><input type="number" step="0.05" class="calc-input-sm" id="s4-m" oninput="calc4Sektor()"></div>
+        </div>
+        <div class="diagnostic-output" id="s4-result" aria-live="polite"></div>
+      </div>
+
+      <!-- GRAFIK CHART.JS P9 DUAL-VIEW -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Data Empiris BPS &amp; BI 2026: Neraca Perdagangan &amp; PDB Pengeluaran</h3>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" id="btn-p9-neraca" onclick="switchP9Chart('neraca')">View A: Neraca Dagang Jan–Agu 2026</button>
+            <button type="button" class="pill-btn" id="btn-p9-pdb" onclick="switchP9Chart('pdb')">View B: Struktur PDB Tw II-2026</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="p9Chart" aria-label="Grafik Neraca Perdagangan Bulanan 2026 dan Struktur PDB Pengeluaran"></canvas>
+        </div>
+        <p class="section-sub" style="margin:0; font-size:0.85rem;">
+          <strong>Sorotan Data:</strong> Setelah rekor <strong>72 bulan surplus berturut-turut</strong> (Mei 2020–Apr 2026), neraca dagang RI sempat defisit di Mei (−US$1,61 M) &amp; Juni (−US$0,45 M) akibat lonjakan impor migas (+70,78% yoy; defisit migas −3,76 &amp; −3,49), meski sektor Nonmigas selalu surplus! Pada Juli (+US$0,12 M) &amp; Agustus (+US$3,55 M), neraca kembali surplus kuat.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PERTEMUAN 10 (#p10): KEBIJAKAN MONETER & MEKANISME TRANSMISI
+         ======================================================================== -->
+    <section id="p10" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Pertemuan 10 · Sub-CPMK 8</p>
+        <h2>Kebijakan Moneter: Cara Bank Indonesia Mengatur “Gas &amp; Rem” Uang dan Suku Bunga</h2>
+        <p class="section-sub">
+          Memahami 3 instrumen utama Bank Indonesia, alur transmisi ke sektor riil, serta bedah kasus nyata RDG BI Oktober 2026.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            Bayangkan ekonomi seperti sebuah mobil besar. Jika melaju terlalu kencang, mesin kepanasan (inflasi). Jika terlalu pelan, mobil mogok (ekonomi lesu). <strong>Kebijakan Moneter</strong> adalah cara <strong>Bank Indonesia (BI)</strong> menekan “pedal gas” atau “pedal rem” dengan mengatur jumlah uang beredar dan suku bunga agar nilai Rupiah stabil (inflasi rendah &amp; kurs aman), sesuai <strong>UU No. 23/1999 jo. UU No. 3/2004</strong>.
+          </p>
+          <div class="formula-box">
+            <strong>Teori Kuantitas Uang (Irving Fisher): &nbsp; M × V = P × Y</strong><br>
+            <span style="font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-muted);">
+              Analogi: Jika jumlah uang beredar (<strong>M</strong>) dilipatgandakan sementara perputaran belanja (<strong>V</strong>) dan jumlah barang (<strong>Y</strong>) tetap, maka harga barang (<strong>P</strong>) pasti naik!
+            </span>
+          </div>
+          <p>
+            Sejak 2005, BI menerapkan <strong>Inflation Targeting Framework (ITF)</strong> berbasis suku bunga acuan. Di Indonesia juga berjalan <strong>Sistem Moneter Ganda (Dual Monetary System)</strong> (UU No. 21/2008), di mana instrumen konvensional berbasis bunga berjalan berdampingan dengan instrumen syariah bebas bunga berbasis bagi hasil (<em>profit-and-loss sharing</em>).
+          </p>
+        </div>
+
+        <aside class="side-note">
+          <p class="side-note-title">3 Instrumen Utama Bank Indonesia</p>
+          <ol class="clean-list" style="font-size:0.88rem;">
+            <li><strong><button type="button" class="term-ref" data-term="bi-rate">Suku Bunga Acuan (BI-Rate)</button>:</strong> Sinyal bulanan BI yang mengarahkan bunga antarbank harian (<button type="button" class="term-ref" data-term="puab">PUAB / INDONIA</button>), dikawal koridor <button type="button" class="term-ref" data-term="standing-facilities">Standing Facilities</button> (batas atas <em>Lending Facility</em> &amp; batas bawah <em>Deposit Facility</em>).</li>
+            <li><strong><button type="button" class="term-ref" data-term="gwm">Giro Wajib Minimum (GWM)</button>:</strong> Porsi DPK yang wajib “dikunci” bank di BI (BUK &amp; BUS/UUS), dilengkapi remunerasi GWM dan Insentif <button type="button" class="term-ref" data-term="klm">KLM</button>.</li>
+            <li><strong><button type="button" class="term-ref" data-term="opt">Operasi Pasar Terbuka (OPT)</button>:</strong> Jual-beli surat berharga (<button type="button" class="term-ref" data-term="srbi">SRBI / SBIS</button>, repo SBN) serta intervensi valas (Spot, <button type="button" class="term-ref" data-term="dndf">DNDF, NDF</button>).</li>
+          </ol>
+        </aside>
+      </div>
+
+      <!-- Tabel Komparasi Ekspansif vs Kontraktif -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Komparasi Strategi: Kebijakan Moneter Ekspansif vs. Kontraktif</h3>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" onclick="filterMoneterTable('all', this)">Semua</button>
+            <button type="button" class="pill-btn" onclick="filterMoneterTable('exp', this)">Fokus Ekspansif (Gas)</button>
+            <button type="button" class="pill-btn" onclick="filterMoneterTable('con', this)">Fokus Kontraktif (Rem)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Dimensi</th>
+                <th style="width: 39%;" class="col-mon-exp">Ekspansif (Easy Money · Pro-Growth)</th>
+                <th style="width: 39%;" class="col-mon-con">Kontraktif (Tight Money · Pro-Stability)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Kondisi Pemicu</strong></td><td class="col-mon-exp">Ekonomi lesu, belanja sepi, inflasi rendah &amp; kurs aman.</td><td class="col-mon-con">Inflasi memanas atau Rupiah tertekan modal asing keluar (<em>capital outflows</em>).</td></tr>
+              <tr><td><strong>BI-Rate &amp; Koridor</strong></td><td class="col-mon-exp"><strong>Diturunkan</strong> agar biaya pinjaman bank murah.</td><td class="col-mon-con"><strong>Dinaikkan</strong> agar aset Rupiah menarik investor asing.</td></tr>
+              <tr><td><strong>Cadangan Wajib (GWM)</strong></td><td class="col-mon-exp"><strong>Diturunkan</strong> untuk membebaskan dana bank jadi likuiditas siap salur.</td><td class="col-mon-con"><strong>Dinaikkan</strong> untuk mengunci lebih banyak DPK di BI.</td></tr>
+              <tr><td><strong>Operasi Pasar Terbuka</strong></td><td class="col-mon-exp"><strong>Injeksi:</strong> BI beli SBN di pasar sekunder / buka lelang Repo.</td><td class="col-mon-con"><strong>Absorpsi:</strong> BI jual/lelang SRBI atau SBIS untuk sedot likuiditas.</td></tr>
+              <tr><td><strong>Dampak Bisnis</strong></td><td class="col-mon-exp">Biaya modal turun; korporasi &amp; UMKM berani ekspansi.</td><td class="col-mon-con">Biaya modal naik; bisnis selektif dan fokus efisiensi kas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Stepper 6 Tahap MTKM -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">6 Tahap <button type="button" class="term-ref" data-term="mtkm">Mekanisme Transmisi Kebijakan Moneter (MTKM)</button></h3>
+          <span class="stamp">Dari “Black Box” Keuangan ke Sektor Riil</span>
+        </div>
+        <div class="step-strip">
+          <button type="button" class="step-tab active" onclick="selectMtkm(0)" id="mtkm-tab-0"><span class="step-num">Tahap 1</span><span class="step-title">BI-Rate &amp; OPT</span></button>
+          <button type="button" class="step-tab" onclick="selectMtkm(1)" id="mtkm-tab-1"><span class="step-num">Tahap 2</span><span class="step-title">PUAB &amp; Perbankan</span></button>
+          <button type="button" class="step-tab" onclick="selectMtkm(2)" id="mtkm-tab-2"><span class="step-num">Tahap 3</span><span class="step-title">Investasi Bisnis</span></button>
+          <button type="button" class="step-tab" onclick="selectMtkm(3)" id="mtkm-tab-3"><span class="step-num">Tahap 4</span><span class="step-title">Konsumsi Keluarga</span></button>
+          <button type="button" class="step-tab" onclick="selectMtkm(4)" id="mtkm-tab-4"><span class="step-num">Tahap 5</span><span class="step-title">Saluran Kurs</span></button>
+          <button type="button" class="step-tab" onclick="selectMtkm(5)" id="mtkm-tab-5"><span class="step-num">Tahap 6</span><span class="step-title">Stabilitas Harga</span></button>
+        </div>
+        <div class="diagnostic-output" id="mtkm-detail" aria-live="polite"></div>
+
+        <div class="three-col" style="margin-top:0.2rem;">
+          <div class="side-note">
+            <p class="side-note-title">1. <button type="button" class="term-ref" data-term="asymmetric-pass-through">Asymmetric Pass-Through</button></p>
+            <p style="margin:0; font-size:0.85rem;">Wibowo &amp; Lazuardi (2016): bunga kredit bank di RI <strong>cepat naik</strong> saat BI-Rate naik, tapi <strong>lambat turun</strong> saat BI-Rate turun (2025–Mar 2026: BI-Rate turun 100 bps, bunga kredit cuma turun 44 bps ke 8,76%).</p>
+          </div>
+          <div class="side-note">
+            <p class="side-note-title">2. <button type="button" class="term-ref" data-term="time-lag">Time Lag</button> Optimal 3 Bulan</p>
+            <p style="margin:0; font-size:0.85rem;">Chaidir, Rois, &amp; Jalaluddin (2022): butuh jeda optimal <strong>3 bulan (lag 3)</strong> agar kebijakan moneter mulai menekan inflasi, dan keseimbangan penuh di bulan ke-6 hingga ke-10.</p>
+          </div>
+          <div class="side-note">
+            <p class="side-note-title">3. Keunggulan Jalur Syariah</p>
+            <p style="margin:0; font-size:0.85rem;">Ascarya (2012) &amp; Ibrahim (2017): pembiayaan syariah berbasis bagi hasil selalu terikat pada produksi riil sehingga mendorong ekonomi tanpa gelembung spekulatif.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studi Kasus RDG BI Okt 2026 + Chart -->
+      <div class="editorial-split">
+        <div class="leaf-panel">
+          <div class="panel-header-row">
+            <h3 class="panel-title">Lintasan BI-Rate &amp; Koridor Suku Bunga 2026</h3>
+            <span class="stamp navy">RDG BI 20–21 Okt 2026 (No. 28/233/DKom)</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="biRateChart" aria-label="Grafik lintasan BI-Rate, Lending Facility, dan Deposit Facility 2026"></canvas>
+          </div>
+          <p class="section-sub" style="margin:0; font-size:0.84rem;">
+            Oktober 2026: BI-Rate ditahan di <strong>5,75%</strong> &amp; Lending Facility <strong>6,50%</strong>, tetapi <strong>Deposit Facility dinaikkan +25 bps jadi 5,00%</strong> sembari menurunkan GWM 200 bps!
+          </p>
+        </div>
+
+        <div class="side-note">
+          <p class="side-note-title">Bedah Kasus: Bauran Kebijakan Terkalibrasi (Asimetris)</p>
+          <ul class="clean-list" style="font-size:0.86rem;">
+            <li><strong>Rem Suku Bunga &amp; SRBI (Pro-Stability):</strong> Konflik Timur Tengah &amp; The Fed <em>higher for longer</em> menekan Rupiah ke <strong>Rp17.985/USD</strong>. Inflasi Sept 2026 (3,28% yoy; <em>volatile food</em> 5,03%) mepet batas atas 3,5%. Hasil: modal asing berbalik jadi <strong>net inflows USD 0,66 M</strong> (total USD 9,9 M sejak Juni).</li>
+            <li><strong>Gas GWM Turun 200 bps (Pro-Growth):</strong> Kredit tumbuh <strong>13,26%</strong> tapi DPK cuma <strong>8,22%</strong>, sementara <button type="button" class="term-ref" data-term="undisbursed-loan"><em>undisbursed loan</em></button> Rp2.562,57 T (21,70%). Maka BI menurunkan GWM BUK (9%→7%) dan BUS/UUS (7,5%→5,5%) bertahap Nov–Des 2026.</li>
+            <li><strong>Strategi Bisnis Syariah:</strong> Utamakan akad bagi hasil, bidik sektor prioritas KLM 5%, dan manfaatkan <button type="button" class="term-ref" data-term="lct">LCT</button> dengan 7 negara mitra.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PERTEMUAN 11 (#p11): INFLASI, PERHITUNGAN IHK & STRATEGI MITIGASI
+         ======================================================================== -->
+    <section id="p11" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Pertemuan 11 · Sub-CPMK 9</p>
+        <h2>Analisis Inflasi: Cara Menghitung IHK, Demand-Pull vs. Cost-Push &amp; Kasus 2021–2024</h2>
+        <p class="section-sub">
+          Kenaikan harga baru disebut <strong>Inflasi</strong> jika: (1) bersifat <strong>umum</strong>, (2) <strong>terus-menerus</strong>, dan (3) <strong>menggerus daya beli uang</strong>. Dalam Maqashid Syariah, inflasi mengancam <em>hifz al-mal</em> &amp; <em>hifz al-nafs</em>.
+        </p>
+      </div>
+
+      <div class="three-col">
+        <article class="figure-card">
+          <span class="figure-kicker"><button type="button" class="term-ref" data-term="core-inflation">1. Inflasi Inti (Core)</button></span>
+          <span class="figure-value">65,06%</span>
+          <span class="figure-delta">680 komoditas · Cerminkan daya beli &amp; demand</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-kicker"><button type="button" class="term-ref" data-term="administered-prices">2. Harga Diatur Pemerintah</button></span>
+          <span class="figure-value">19,17%</span>
+          <span class="figure-delta">41 komoditas · BBM, listrik, tarif, cukai</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-kicker"><button type="button" class="term-ref" data-term="volatile-food">3. Pangan Bergejolak</button></span>
+          <span class="figure-value">15,77%</span>
+          <span class="figure-delta">126 komoditas · Beras, cabai, cuaca &amp; panen</span>
+        </article>
+      </div>
+
+      <!-- KALKULATOR IHK -->
+      <div id="calc-ihk" class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Kalkulator Interaktif <button type="button" class="term-ref" data-term="ihk">IHK</button> &amp; Laju Inflasi (m-to-m &amp; y-on-y)</h3>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" id="btn-ihk-soal1" onclick="switchIhkTab(1)">Preset 1: Keranjang Banjarmasin</button>
+            <button type="button" class="pill-btn" id="btn-ihk-soal2" onclick="switchIhkTab(2)">Preset 2: Data BPS Nasional Des 2024</button>
+          </div>
+        </div>
+
+        <div id="ihk-tab-1" style="display:grid; gap:1rem;">
+          <div class="table-wrap">
+            <table class="charter-table">
+              <thead>
+                <tr><th>Komoditas (Q₀)</th><th>Harga 2022 (Dasar)</th><th>Harga Des 2023</th><th>Harga Nov 2024</th><th>Harga Des 2024</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Beras</strong> (50 kg)</td><td><input type="number" class="calc-input-sm" id="p-beras-22" value="12000" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-beras-23" value="13200" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-beras-n24" value="13800" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-beras-d24" value="14000" oninput="calcIhk1()"></td></tr>
+                <tr><td><strong>Minyak Goreng</strong> (10 L)</td><td><input type="number" class="calc-input-sm" id="p-minyak-22" value="15000" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-minyak-23" value="16500" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-minyak-n24" value="17000" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-minyak-d24" value="17500" oninput="calcIhk1()"></td></tr>
+                <tr><td><strong>BBM</strong> (25 L)</td><td><input type="number" class="calc-input-sm" id="p-bbm-22" value="10000" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-bbm-23" value="10000" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-bbm-n24" value="10400" oninput="calcIhk1()"></td><td><input type="number" class="calc-input-sm" id="p-bbm-d24" value="10480" oninput="calcIhk1()"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="action-bar"><button type="button" class="btn-secondary" onclick="resetIhk1()">↺ Reset Preset Banjarmasin</button></div>
+          <div class="diagnostic-output" id="ihk1-result"></div>
+        </div>
+
+        <div id="ihk-tab-2" style="display:none; gap:1rem;">
+          <div class="three-col">
+            <div><label class="kv-label">IHK Des 2023 (t-12)</label><input type="number" step="0.01" class="charter-input" id="bps-d23" value="105.15" oninput="calcIhk2()"></div>
+            <div><label class="kv-label">IHK Nov 2024 (t-1)</label><input type="number" step="0.01" class="charter-input" id="bps-n24" value="106.33" oninput="calcIhk2()"></div>
+            <div><label class="kv-label">IHK Des 2024 (t)</label><input type="number" step="0.01" class="charter-input" id="bps-d24" value="106.80" oninput="calcIhk2()"></div>
+          </div>
+          <div class="diagnostic-output" id="ihk2-result"></div>
+        </div>
+      </div>
+
+      <!-- Analogi Katering Halal Barakah + Al-Maqrizi -->
+      <div class="editorial-split">
+        <div class="leaf-panel">
+          <div class="panel-header-row">
+            <h3 class="panel-title">Analogi Keseharian: “Usaha Katering Halal Barakah”</h3>
+            <div class="filter-pills">
+              <button type="button" class="pill-btn active" id="btn-kat-0" onclick="selectKatering(0)">Normal</button>
+              <button type="button" class="pill-btn" id="btn-kat-1" onclick="selectKatering(1)">Wisuda (Demand-Pull)</button>
+              <button type="button" class="pill-btn" id="btn-kat-2" onclick="selectKatering(2)">Banjir (Cost-Push)</button>
+            </div>
+          </div>
+          <div class="diagnostic-output" id="katering-output"></div>
+        </div>
+
+        <aside class="side-note">
+          <p class="side-note-title">Tipologi Inflasi Taqiyuddin Al-Maqrizi</p>
+          <ul class="clean-list" style="font-size:0.86rem;">
+            <li><strong>Natural Inflation:</strong> Faktor alam di luar kendali manusia (banjir, kekeringan, gagal panen) → sejajar <em>Cost-Push / Volatile Food</em>.</li>
+            <li><strong>Human Error Inflation:</strong> (1) Cetak uang berlebih (<em>fulus</em>); (2) Korupsi &amp; penimbunan (<button type="button" class="term-ref" data-term="ihtikar"><em>ihtikar</em></button>, HR. Muslim); (3) Pungutan tinggi pada rantai distribusi.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Grafik Inflasi 2021-2024 -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Studi Kasus: Lonjakan Inflasi RI 2021–2024 (Dominan <button type="button" class="term-ref" data-term="cost-push">Cost-Push</button>)</h3>
+          <span class="stamp positive">Normalisasi: 5,51% → 1,57%</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="inflasiChart" aria-label="Grafik garis 4 komponen inflasi Indonesia 2021 hingga 2024"></canvas>
+        </div>
+        <div class="three-col">
+          <div class="side-note"><p class="side-note-title">1. Moneter BI</p><p style="margin:0; font-size:0.85rem;">Naikkan BI7DRR +200 bps jadi 5,50% (Agu–Des 2022), GWM, &amp; stabilisasi kurs untuk cegah efek rambatan BBM (13,34%) ke Inflasi Inti.</p></div>
+          <div class="side-note"><p class="side-note-title">2. <button type="button" class="term-ref" data-term="strategi-4k">Strategi 4K</button> GNPIP</p><p style="margin:0; font-size:0.85rem;">Keterjangkauan Harga, Ketersediaan Pasokan, Kelancaran Distribusi, &amp; Komunikasi Efektif → <em>volatile food</em> turun dari 10,33% (Q1 '24) ke 0,12% (Des '24)!</p></div>
+          <div class="side-note"><p class="side-note-title">3. UMKM Syariah</p><p style="margin:0; font-size:0.85rem;">Kemitraan langsung petani (akad <em>salam</em>), <em>zero-waste</em> (anti-<em>israf</em>), dan kemasan hemat jujur tanpa curang takaran (<button type="button" class="term-ref" data-term="tathfif"><em>tathfif</em></button>).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PERTEMUAN 12 (#p12): PENGANGGURAN & KURVA PHILLIPS
+         ======================================================================== -->
+    <section id="p12" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Pertemuan 12 · Sub-CPMK 10</p>
+        <h2>Pengangguran, Metode Jigsaw Reading &amp; Dilema Kurva Phillips</h2>
+        <p class="section-sub">
+          Membedah anatomi tenaga kerja Indonesia (Sakernas BPS Agu 2026), membedakan 3 jenis pengangguran, dan memahami mengapa <button type="button" class="term-ref" data-term="kurva-phillips">Kurva Phillips</button> di Indonesia cenderung datar.
+        </p>
+      </div>
+
+      <!-- Kalkulator TPAK & TPT -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Kalkulator <button type="button" class="term-ref" data-term="tpak">TPAK</button> &amp; <button type="button" class="term-ref" data-term="tpt">TPT</button> (Preset Sakernas BPS Agu 2026)</h3>
+          <button type="button" class="btn-secondary" onclick="resetTpt()">↺ Reset Preset BPS Agu 2026</button>
+        </div>
+        <div class="three-col">
+          <div><label class="kv-label">Penduduk Usia Kerja (Juta)</label><input type="number" step="0.01" class="charter-input" id="in-puk" value="220.91" oninput="calcTpt()"></div>
+          <div><label class="kv-label">Angkatan Kerja (Juta)</label><input type="number" step="0.01" class="charter-input" id="in-ak" value="155.37" oninput="calcTpt()"></div>
+          <div><label class="kv-label">Penduduk Bekerja (Juta)</label><input type="number" step="0.01" class="charter-input" id="in-bekerja" value="147.99" oninput="calcTpt()"></div>
+        </div>
+        <div class="diagnostic-output" id="tpt-result"></div>
+        <p class="section-sub" style="margin:0; font-size:0.85rem;">
+          <strong>Fakta Tersembunyi:</strong> TPT 4,75% menutupi besarnya pekerja informal <strong>57,93% (85,73 jt)</strong> dan lonjakan <button type="button" class="term-ref" data-term="setengah-pengangguran">Setengah Pengangguran</button> ke <strong>12,84 jt (8,68%)</strong>. Pengangguran panjang memicu <button type="button" class="term-ref" data-term="hysteresis"><em>hysteresis</em></button> (skill luntur).
+        </p>
+      </div>
+
+      <!-- Workbench Jigsaw Reading -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Workbench Jigsaw Reading: 3 Kelompok Ahli Pengangguran</h3>
+          <span class="stamp navy">Pilih Naskah Ahli</span>
+        </div>
+        <div class="step-strip">
+          <button type="button" class="step-tab active" onclick="selectJigsaw(0)" id="jig-tab-0"><span class="step-num">Ahli 1</span><span class="step-title">Friksional (Jeda Cari Kerja)</span></button>
+          <button type="button" class="step-tab" onclick="selectJigsaw(1)" id="jig-tab-1"><span class="step-num">Ahli 2</span><span class="step-title">Struktural (Mismatch &amp; AI)</span></button>
+          <button type="button" class="step-tab" onclick="selectJigsaw(2)" id="jig-tab-2"><span class="step-num">Ahli 3</span><span class="step-title">Siklikal (Lesu &amp; PHK)</span></button>
+        </div>
+        <div class="diagnostic-output" id="jigsaw-detail"></div>
+      </div>
+
+      <!-- SVG Interaktif Kurva Phillips -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Diagram Interaktif Kurva Phillips &amp; Realitas Indonesia</h3>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" onclick="selectPhillips(0, this)">1. Jangka Pendek (SRPC)</button>
+            <button type="button" class="pill-btn" onclick="selectPhillips(1, this)">2. Jangka Panjang (LRPC / NAIRU)</button>
+            <button type="button" class="pill-btn" onclick="selectPhillips(2, this)">3. Stagflasi</button>
+            <button type="button" class="pill-btn" onclick="selectPhillips(3, this)">4. Realitas RI (Flat)</button>
+          </div>
+        </div>
+        <div class="editorial-split">
+          <div>
+            <svg class="diagram-svg" viewBox="0 0 520 290" role="img" aria-label="Diagram Kurva Phillips">
+              <line x1="60" y1="245" x2="480" y2="245" stroke="var(--ink)" stroke-width="2"/>
+              <line x1="60" y1="25" x2="60" y2="245" stroke="var(--ink)" stroke-width="2"/>
+              <text x="270" y="278" text-anchor="middle" fill="var(--ink-muted)" font-size="12" font-weight="600">Tingkat Pengangguran (u %)</text>
+              <text x="22" y="135" text-anchor="middle" fill="var(--ink-muted)" font-size="12" font-weight="600" transform="rotate(-90 22 135)">Laju Inflasi (π %)</text>
+              <line id="svg-lrpc" x1="250" y1="35" x2="250" y2="245" stroke="var(--emerald)" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.35"/>
+              <text x="250" y="262" text-anchor="middle" fill="var(--emerald)" font-size="11" font-weight="700">NAIRU (uₙ)</text>
+              <path id="svg-srpc" d="M 110 55 Q 200 185 430 220" fill="none" stroke="var(--navy)" stroke-width="3.5" opacity="1"/>
+              <text x="125" y="50" fill="var(--ink)" font-size="11" font-weight="700">SRPC</text>
+              <path id="svg-stag" d="M 170 40 Q 260 150 455 180" fill="none" stroke="var(--crimson)" stroke-width="3" stroke-dasharray="5,3" opacity="0.2"/>
+              <text id="svg-stag-lbl" x="420" y="168" fill="var(--crimson)" font-size="11" font-weight="700" opacity="0.2">Stagflasi</text>
+              <path id="svg-flat" d="M 95 160 L 445 185" fill="none" stroke="var(--outline)" stroke-width="4" opacity="0.2"/>
+              <text id="svg-flat-lbl" x="385" y="152" fill="var(--gold-dark)" font-size="11" font-weight="700" opacity="0.2">Kurva RI (Datar)</text>
+            </svg>
+          </div>
+          <div class="prose-col">
+            <div class="formula-box" style="font-size:0.95rem;">
+              <strong>Friedman–Phelps: &nbsp; πₜ = πₜᵉ − β(uₜ − uₙ) + νₜ</strong>
+            </div>
+            <div class="svg-hint" id="phillips-hint"></div>
+            <p style="font-size:0.85rem; color:var(--ink-muted);">
+              <strong>Solusi Syariah:</strong> Geser <button type="button" class="term-ref" data-term="nairu">NAIRU</button> ke kiri lewat pelatihan vokasi berbasis wakaf/zakat produktif dan pembiayaan bagi hasil UMKM, bukan mencetak uang!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PERTEMUAN 13 (#p13): KEBIJAKAN FISKAL & POSTUR APBN 2025–2026
+         ======================================================================== -->
+    <section id="p13" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Pertemuan 13 · Sub-CPMK 11</p>
+        <h2>Kebijakan Fiskal &amp; Bedah Postur APBN Indonesia 2025–2026</h2>
+        <p class="section-sub">
+          <button type="button" class="term-ref" data-term="kebijakan-fiskal">Kebijakan Fiskal</button> adalah cara Pemerintah mengelola “dompet negara” (<button type="button" class="term-ref" data-term="apbn">APBN</button>) melalui <strong>Pajak (Tx)</strong> dan <strong>Belanja Negara (G &amp; Tr)</strong> untuk menjalankan 3 fungsi utama (UU No. 17/2003).
+        </p>
+      </div>
+
+      <div class="three-col">
+        <div class="side-note"><p class="side-note-title">1. Fungsi Alokasi</p><p style="margin:0; font-size:0.85rem;">Barang publik: infrastruktur, pendidikan 20% (<strong>Rp769,1 T</strong>), dan ketahanan pangan (<strong>Rp164,4 T</strong>).</p></div>
+        <div class="side-note"><p class="side-note-title">2. Fungsi Distribusi</p><p style="margin:0; font-size:0.85rem;">Keadilan sosial: PPN 12% khusus barang mewah, bansos 33,14 jt KPM, subsidi bunga KUR, &amp; MBG.</p></div>
+        <div class="side-note"><p class="side-note-title">3. Fungsi Stabilisasi</p><p style="margin:0; font-size:0.85rem;">Peredam kejut (<em>shock absorber</em>): subsidi energi &amp; stabilisasi harga pangan saat gejolak global.</p></div>
+      </div>
+
+      <!-- SIMULATOR FISCAL MULTIPLIER -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Simulator <button type="button" class="term-ref" data-term="fiscal-multiplier">Angka Pengganda Fiskal</button> (ΔG, ΔTr, ΔTx)</h3>
+          <span class="stamp positive">Geser Slider MPC &amp; Ubah Nominal</span>
+        </div>
+        <div class="two-col">
+          <div>
+            <label class="kv-label"><button type="button" class="term-ref" data-term="mpc">MPC (b)</button>: <strong id="mpc-val-lbl" style="color:var(--ink);">0,75</strong></label>
+            <input type="range" id="slider-mpc" min="0.50" max="0.90" step="0.05" value="0.75" oninput="calcMultiplier()">
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:0.5rem;">
+            <div><label class="kv-label">ΔG (Rp T)</label><input type="number" class="calc-input-sm" id="in-dg" value="100" oninput="calcMultiplier()"></div>
+            <div><label class="kv-label">ΔTr (Rp T)</label><input type="number" class="calc-input-sm" id="in-dtr" value="50" oninput="calcMultiplier()"></div>
+            <div><label class="kv-label">ΔTx (Rp T)</label><input type="number" class="calc-input-sm" id="in-dtx" value="40" oninput="calcMultiplier()"></div>
+          </div>
+        </div>
+        <div class="three-col" id="multiplier-cards"></div>
+        <div class="svg-hint" id="multiplier-total"></div>
+      </div>
+
+      <!-- Bedah Postur APBN 2025 vs 2026 -->
+      <div class="editorial-split">
+        <div class="leaf-panel">
+          <div class="panel-header-row">
+            <h3 class="panel-title">Komparasi Postur APBN 2025 vs. 2026 (Rp Triliun)</h3>
+            <span class="stamp error">APBN 2026: Ekspansif Terukur</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="apbnChart" aria-label="Grafik perbandingan Postur APBN 2025 vs 2026"></canvas>
+          </div>
+        </div>
+
+        <aside class="side-note">
+          <p class="side-note-title">Diagnosis APBN 2026 (UU No. 17/2025)</p>
+          <ul class="clean-list" style="font-size:0.85rem;">
+            <li><strong>Pendapatan Rp3.153,6 T (+4,94%):</strong> Perpajakan 85,42% (Rp2.693,7 T); <button type="button" class="term-ref" data-term="pnbp">PNBP</button> turun −10,59% ke Rp459,2 T (dividen BUMN ke Danantara).</li>
+            <li><strong>Belanja Rp3.842,7 T (+6,11%):</strong> BPP Rp3.149,7 T (81,97% — Belanja K/L meroket +30,20% ke Rp1.510,5 T termasuk MBG/Badan Gizi); <button type="button" class="term-ref" data-term="tkd">TKD</button> turun −24,67% ke Rp693,0 T.</li>
+            <li><strong>Mengapa Ekspansif?</strong> Defisit melebar ke <strong>Rp689,1 T (−2,68% PDB)</strong>, <button type="button" class="term-ref" data-term="keseimbangan-primer">Keseimbangan Primer</button> negatif Rp89,7 T, dan Inpres Efisiensi 1/2025 adalah realokasi internal (<em>spending better</em>).</li>
+            <li><strong>Maqashid Syariah:</strong> Hifz al-Nafs (MBG), Hifz al-'Aql (pendidikan Rp769,1 T), dan Hifz al-Mal (waspadai bunga utang Rp599,4 T &amp; cegah <button type="button" class="term-ref" data-term="israf"><em>israf</em></button>).</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PERTEMUAN 14 (#p14): PERTUMBUHAN & PEMBANGUNAN EKONOMI + MODEL SOLOW
+         ======================================================================== -->
+    <section id="p14" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Pertemuan 14 · Sub-CPMK 12</p>
+        <h2>Pertumbuhan vs. Pembangunan Ekonomi, Model Solow &amp; Paradoks Growth without Development</h2>
+        <p class="section-sub">
+          Analogi “Dua Keluarga Berpenghasilan Sama”: Keluarga A punya gaji tinggi tapi jarang berobat &amp; anak putus sekolah; Keluarga B bergaji sama tapi sehat dan sarjana. Itulah bedanya <strong>Pertumbuhan (PDB)</strong> vs <strong>Pembangunan (HDI &amp; <button type="button" class="term-ref" data-term="al-falah">Al-Falah</button>)</strong>!
+        </p>
+      </div>
+
+      <div class="three-col">
+        <div class="side-note"><p class="side-note-title">1. Modal Fisik (K)</p><p style="margin:0; font-size:0.85rem;">Mesin &amp; jalan raya. Terkena <em>decreasing returns</em> dan penyusutan (δ) hingga mentok di <button type="button" class="term-ref" data-term="steady-state"><em>Steady State</em></button>.</p></div>
+        <div class="side-note"><p class="side-note-title">2. Modal Manusia (L &amp; H)</p><p style="margin:0; font-size:0.85rem;">Dalam <em>Augmented Solow Model</em> (Mankiw-Romer-Weil, 1992), modal manusia &amp; fisik menjelaskan <strong>~80% variasi kekayaan</strong> antarnegara.</p></div>
+        <div class="side-note"><p class="side-note-title">3. Teknologi (<button type="button" class="term-ref" data-term="tfp">TFP</button>)</p><p style="margin:0; font-size:0.85rem;">Satu-satunya pendorong pertumbuhan berkelanjutan pasca <em>Steady State</em> agar lolos dari <em>Middle-Income Trap</em>.</p></div>
+      </div>
+
+      <!-- Grafik Dual-View UNDP HDR 2025 -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Studi Kasus UNDP HDR 2025: Guinea Khatulistiwa vs. Vietnam (<button type="button" class="term-ref" data-term="hdi">HDI</button> Beda 40 Peringkat!)</h3>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" id="btn-p14-hdi" onclick="switchP14Chart('hdi')">View A: Skor HDI 6 Negara</button>
+            <button type="button" class="pill-btn" id="btn-p14-life" onclick="switchP14Chart('life')">View B: Harapan Hidup &amp; Sekolah</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="hdiChart" aria-label="Grafik perbandingan HDI, Harapan Hidup, dan Harapan Sekolah UNDP HDR 2025"></canvas>
+        </div>
+        <div class="table-wrap">
+          <table class="charter-table" style="font-size:0.83rem;">
+            <thead><tr><th>Negara</th><th>GNI/Kapita (PPP)</th><th>Skor HDI (Rank)</th><th>Selisih GNI−HDI</th><th>Harapan Hidup</th><th>Harapan Sekolah</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Guinea Khatulistiwa</strong></td><td>USD 12.762</td><td>0,674 (#133)</td><td style="color:var(--crimson); font-weight:700;">−24 (Defisit)</td><td>63,7 thn</td><td>12,5 thn</td></tr>
+              <tr><td><strong>Vietnam</strong></td><td>USD 13.033</td><td><strong>0,766 (#93)</strong></td><td style="color:var(--emerald); font-weight:700;">+14 (Surplus)</td><td><strong>74,6 thn</strong></td><td><strong>15,5 thn</strong></td></tr>
+              <tr><td><strong>Sri Lanka</strong></td><td>USD 12.616</td><td>0,776 (#89)</td><td style="color:var(--emerald); font-weight:700;">+22 (Surplus)</td><td>77,5 thn</td><td>13,1 thn</td></tr>
+              <tr><td><strong>Indonesia</strong></td><td>USD 13.700</td><td>0,728 (#113)</td><td>−8 (<button type="button" class="term-ref" data-term="ihdi">IHDI</button> 0,608)</td><td>71,1 thn</td><td>13,3 thn</td></tr>
+              <tr><td><strong>Pantai Gading / Pakistan</strong></td><td>USD 6.735 / 5.501</td><td>0,582 / 0,544</td><td>−21 / −19</td><td>61,9 / 67,6 thn</td><td>11,4 / 7,9 thn</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-sub" style="margin:0; font-size:0.85rem;">
+          Guinea Khatulistiwa terjebak <button type="button" class="term-ref" data-term="resource-curse"><em>Resource Curse</em></button> (enklave minyak, belanja kesehatan ~3% PDB), sedangkan Vietnam masuk <em>Virtuous Cycle</em> manufaktur padat karya (Gini 28,1) &amp; SDM unggul.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PERTEMUAN 15 (#p15): SIKLUS BISNIS & STRATEGI MITIGASI RESESI
+         ======================================================================== -->
+    <section id="p15" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Pertemuan 15 · Sub-CPMK 13</p>
+        <h2><button type="button" class="term-ref" data-term="siklus-bisnis">Siklus Bisnis</button>, Indikator Dini &amp; Simulasi Mitigasi Resesi (PT BPN Tbk)</h2>
+        <p class="section-sub">
+          Ekonomi bergerak bak gelombang. Islam mengajarkan cadangan kontra-siklikal melalui kisah <strong>Nabi Yusuf AS (QS. Yusuf: 43–49)</strong>: menabung surplus di 7 tahun makmur untuk bertahan di 7 tahun paceklik!
+        </p>
+      </div>
+
+      <!-- SVG Gelombang 4 Fase -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Gelombang Interaktif 4 Fase Siklus Bisnis</h3>
+          <span class="stamp">Klik titik fase pada grafik</span>
+        </div>
+        <svg class="diagram-svg" viewBox="0 0 800 220" role="img" aria-label="Diagram gelombang 4 fase siklus bisnis">
+          <line x1="40" y1="175" x2="760" y2="65" stroke="var(--outline-soft)" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 40 165 C 140 165, 190 45, 290 45 C 390 45, 440 185, 540 185 C 640 185, 680 95, 760 75" fill="none" stroke="var(--navy)" stroke-width="4"/>
+          <g class="svg-node" onclick="selectCyclePhase(0)"><circle cx="155" cy="115" r="14" fill="var(--emerald)" stroke="#fff" stroke-width="2.5"/><text x="155" y="148" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="700">1. EKSPANSI</text></g>
+          <g class="svg-node" onclick="selectCyclePhase(1)"><circle cx="290" cy="45" r="14" fill="var(--outline)" stroke="#fff" stroke-width="2.5"/><text x="290" y="22" text-anchor="middle" fill="var(--gold-dark)" font-size="12" font-weight="700">2. PUNCAK</text></g>
+          <g class="svg-node" onclick="selectCyclePhase(2)"><circle cx="420" cy="120" r="14" fill="var(--crimson)" stroke="#fff" stroke-width="2.5"/><text x="420" y="152" text-anchor="middle" fill="var(--crimson)" font-size="12" font-weight="700">3. RESESI</text></g>
+          <g class="svg-node" onclick="selectCyclePhase(3)"><circle cx="540" cy="185" r="14" fill="var(--navy)" stroke="#fff" stroke-width="2.5"/><text x="540" y="212" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">4. PALUNG</text></g>
+        </svg>
+        <div class="svg-hint" id="cycle-hint"></div>
+      </div>
+
+      <!-- Simulasi PT BPN Tbk + Dual-View Chart + 4 Pilar + Timer -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Simulasi Advisory Firm: PT Berkah Pangan Nusantara (BPN) Tbk (Q1 '25–Q3 '26)</h3>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" id="btn-bpn-1" onclick="switchBpnChart('makro')">Indikator Makro</button>
+            <button type="button" class="pill-btn" id="btn-bpn-2" onclick="switchBpnChart('keu')">Kinerja Keuangan PT BPN</button>
+          </div>
+        </div>
+        <p class="section-sub" style="margin:0;">
+          Alarm dini (<button type="button" class="term-ref" data-term="leading-lagging"><em>leading indicators</em></button>) sudah bunyi sejak <strong>Q3 2025</strong> (PMI-BI 49,5 &amp; IKK 112,0), tapi manajemen terlambat karena hanya melihat <em>lagging indicators</em> (PDB). Akibatnya di Q3 2026 kas kritis tinggal <strong>Rp16,8 M</strong>, omzet turun ke Rp252 M, &amp; <em>inventory days</em> bengkak ke 83 hari!
+        </p>
+        <div class="chart-box">
+          <canvas id="bpnChart" aria-label="Grafik simulasi makroekonomi dan keuangan PT BPN Tbk"></canvas>
+        </div>
+
+        <div class="step-strip">
+          <button type="button" class="step-tab active" onclick="selectMitigasi(0)" id="mit-tab-0"><span class="step-num">Pilar 1</span><span class="step-title">Rantai Pasok &amp; Tanpa PHK</span></button>
+          <button type="button" class="step-tab" onclick="selectMitigasi(1)" id="mit-tab-1"><span class="step-num">Pilar 2</span><span class="step-title">Refinancing Syariah</span></button>
+          <button type="button" class="step-tab" onclick="selectMitigasi(2)" id="mit-tab-2"><span class="step-num">Pilar 3</span><span class="step-title">Value Pack &amp; Digital</span></button>
+          <button type="button" class="step-tab" onclick="selectMitigasi(3)" id="mit-tab-3"><span class="step-num">Pilar 4</span><span class="step-title">Exit &amp; Natural Hedge</span></button>
+        </div>
+        <div class="diagnostic-output" id="mitigasi-detail"></div>
+
+        <!-- Timer Roleplay Kelas -->
+        <div class="timer-bar">
+          <div>
+            <div class="kv-label" id="timer-label">Timer Roleplay Kelas (Tahap 1 · 20 Menit)</div>
+            <div class="timer-display" id="timer-display">20:00</div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="pill-btn" onclick="setTimerPreset(20, 'Tahap 1: Mandat')">20 mnt</button>
+            <button type="button" class="pill-btn" onclick="setTimerPreset(40, 'Tahap 2: Diskusi')">40 mnt</button>
+            <button type="button" class="pill-btn" onclick="setTimerPreset(70, 'Tahap 3: Presentasi')">70 mnt</button>
+            <button type="button" class="btn-primary" id="btn-timer-toggle" onclick="toggleTimer()">▶ Mulai</button>
+            <button type="button" class="btn-secondary" onclick="addTimerMinute()">+1 mnt</button>
+            <button type="button" class="btn-secondary" onclick="resetTimer()">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         KUIS KOMPREHENSIF (14 SOAL: P9–P15) & CHECKLIST 7 SUB-CPMK
+         ======================================================================== -->
+    <section id="kuis" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Evaluasi Mandiri &amp; Catatan Belajar</p>
+        <h2>Kuis Komprehensif (14 Soal · Pertemuan 9–15) &amp; Checklist 7 Sub-CPMK</h2>
+        <p class="section-sub">Uji pemahaman Anda pada seluruh 7 pertemuan Pasca-UTS. Pilih filter pertemuan atau kerjakan semua 14 soal.</p>
+      </div>
+
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <div class="filter-pills" id="quiz-filters">
+            <button type="button" class="pill-btn active" onclick="filterQuiz('all', this)">Semua (14)</button>
+            <button type="button" class="pill-btn" onclick="filterQuiz('P9', this)">P9</button>
+            <button type="button" class="pill-btn" onclick="filterQuiz('P10', this)">P10</button>
+            <button type="button" class="pill-btn" onclick="filterQuiz('P11', this)">P11</button>
+            <button type="button" class="pill-btn" onclick="filterQuiz('P12', this)">P12</button>
+            <button type="button" class="pill-btn" onclick="filterQuiz('P13', this)">P13</button>
+            <button type="button" class="pill-btn" onclick="filterQuiz('P14', this)">P14</button>
+            <button type="button" class="pill-btn" onclick="filterQuiz('P15', this)">P15</button>
+          </div>
+          <div class="action-bar">
+            <span class="stamp positive" id="quiz-score-badge">Skor: 0 / 14</span>
+            <button type="button" class="btn-secondary" onclick="resetQuiz()">↺ Ulangi Kuis</button>
+          </div>
+        </div>
+        <div id="quiz-container" style="display:grid; gap:0.9rem;"></div>
+      </div>
+
+      <!-- Checklist 7 Sub-CPMK & Catatan Belajar -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Checklist Penguasaan 7 Sub-CPMK (Pertemuan 9–15) &amp; Catatan Belajar</h3>
+          <span class="stamp navy" id="chk-progress-badge">0 / 7 Selesai</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="chk-progress-bar"></div></div>
+        <div class="check-list" id="cpmk-checklist"></div>
+        <div style="display:grid; gap:0.35rem;">
+          <label class="kv-label" for="study-notes">Catatan Belajar Pribadi (Tersimpan Otomatis di Browser)</label>
+          <textarea id="study-notes" class="charter-textarea" rows="3" oninput="saveStudyNotes(this.value)" placeholder="Tuliskan rangkuman rumus, poin penting ujian, atau pertanyaan untuk dosen..."></textarea>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn-primary" onclick="exportStudyNotes()">⬇ Ekspor Ringkasan (.txt)</button>
+          <button type="button" class="btn-secondary" onclick="window.print()">🖨 Cetak / Simpan PDF</button>
+          <span class="status-inline" id="save-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         GLOSARIUM INTERAKTIF (58 ISTILAH) & REFERENSI
+         ======================================================================== -->
+    <section id="glosarium" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Kamus Ekonomi Makro &amp; Syariah</p>
+        <h2>Glosarium Interaktif (58 Istilah)</h2>
+        <p class="section-sub">Cari istilah makroekonomi, singkatan lembaga, atau konsep ekonomi syariah secara instan.</p>
+      </div>
+
+      <div class="leaf-panel">
+        <div class="glossary-toolbar">
+          <input type="search" id="glossary-search" class="charter-input" style="max-width:340px;" placeholder="Cari istilah, singkatan, atau kata kunci..." oninput="renderGlossary()">
+          <div class="filter-pills" id="glossary-filters">
+            <button type="button" class="pill-btn active" onclick="setGlossaryCat('all', this)">Semua</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('P9 4 Sektor', this)">P9 4 Sektor</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Moneter & Inflasi', this)">Moneter &amp; Inflasi</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Tenaga Kerja & Fiskal', this)">Tenaga Kerja &amp; Fiskal</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Pertumbuhan & Siklus', this)">Pertumbuhan &amp; Siklus</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Syariah & Maqashid', this)">Syariah &amp; Maqashid</button>
+          </div>
+        </div>
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </div>
+    </section>
+
+    <section id="referensi" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Otoritas Ilmiah &amp; Sumber Data</p>
+        <h2>Daftar Referensi Akademik (Pertemuan 9–15)</h2>
+      </div>
+      <div style="display:grid; gap:0.85rem;">
+        <details class="charter-details" open>
+          <summary><span>A. Buku Teks Utama Ekonomi Makro &amp; Syariah</span><span class="stamp">Literatur Dasar</span></summary>
+          <ol class="bib-list">
+            <li>Case, K. E., Fair, R. C., &amp; Oster, S. M. (2017). <em>Principles of Macroeconomics</em> (12th ed.). Pearson.</li>
+            <li>Chapra, M. U. (2008). <em>The Islamic Vision of Development in the Light of Maqasid al-Shariah</em>. IIIT / IRTI.</li>
+            <li>Mankiw, N. G. (2019). <em>Macroeconomics</em> (10th ed.). Worth Publishers.</li>
+            <li>Sukirno, S. (2016). <em>Makroekonomi: Teori Pengantar</em> (Edisi ke-3). Rajawali Pers.</li>
+            <li>Warjiyo, P. (2004). <em>Mekanisme Transmisi Kebijakan Moneter di Indonesia</em> (Seri Kebanksentralan No. 11). Bank Indonesia.</li>
+          </ol>
+        </details>
+        <details class="charter-details">
+          <summary><span>B. Dokumen Resmi BPS, BI, Kemenkeu, UNDP &amp; WEF (2024–2026)</span><span class="stamp navy">Data Primer</span></summary>
+          <ol class="bib-list">
+            <li>Badan Pusat Statistik (BPS) &amp; BPS Kalsel. (2025–2026). <em>Berita Resmi Statistik: Ekspor &amp; Impor RI 2025–Agustus 2026</em>, <em>PDB Tw II-2026 (No. 78/08/Th. XXIX)</em>, <em>Sakernas Agustus 2026</em>, &amp; <em>Ekspor-Impor Kalsel Juni 2026 (No. 2107)</em>.</li>
+            <li>Bank Indonesia. (2026). <em>Siaran Pers RDG BI 20–21 Oktober 2026 (No. 28/233/DKom)</em> &amp; <em>Laporan Kebijakan Moneter Triwulan III 2026</em>.</li>
+            <li>Kementerian Keuangan RI. (2024–2026). <em>UU No. 62/2024 (APBN 2025)</em>, <em>UU No. 17/2025 (APBN 2026)</em>, &amp; <em>APBN KiTa</em>.</li>
+            <li>UNDP. (2025). <em>Human Development Report 2025</em>. WEF. (2025). <em>The Future of Jobs Report 2025</em>.</li>
+          </ol>
+        </details>
+        <details class="charter-details">
+          <summary><span>C. Artikel Jurnal Bereputasi (Scopus &amp; SINTA)</span><span class="stamp">Riset Empiris</span></summary>
+          <ol class="bib-list">
+            <li>Ascarya. (2012). Alur transmisi dan efektivitas kebijakan moneter ganda di Indonesia. <em>BEMP</em>, 14(3), 283–315.</li>
+            <li>Astuti, I. P., &amp; Ayuningtyas, F. J. (2018). Pengaruh ekspor dan impor terhadap pertumbuhan ekonomi di Indonesia. <em>JESP</em>, 19(1), 1–10.</li>
+            <li>Chaidir, T., Rois, I., &amp; Jalaluddin. (2022). Konsistensi waktu optimal mekanisme transmisi kebijakan moneter pada sistem moneter ganda. <em>Elastisitas</em>, 4(1), 59–76.</li>
+            <li>Gulati, R., Nohria, N., &amp; Wohlgezogen, F. (2010). Roaring out of recession. <em>Harvard Business Review</em>, 88(3), 62–69.</li>
+            <li>Mankiw, N. G., Romer, D., &amp; Weil, D. N. (1992). A contribution to the empirics of economic growth. <em>QJE</em>, 107(2), 407–437.</li>
+            <li>Nawawi, A., &amp; Irawan, F. (2010). Analisis dampak kebijakan fiskal terhadap pertumbuhan ekonomi di Indonesia. <em>JEPI</em>, 10(2), 159–174.</li>
+            <li>Pratikto, R., &amp; Ikhsan, M. (2016). Inflasi makanan dan implikasinya terhadap kebijakan moneter di Indonesia. <em>JEPI</em>, 17(1), 58–74.</li>
+            <li>Rahmani, B. (2023). Halal industry as a reinforcement of Indonesia's economic growth through the export market. <em>IIJSE</em>, 6(3), 3224–3242.</li>
+            <li>Ranis, G., Stewart, F., &amp; Ramirez, A. (2000). Economic growth and human development. <em>World Development</em>, 28(2), 197–219.</li>
+            <li>Triwibowo, S., et al. (2022). Policy rates pass-through in Indonesia's dual banking system. <em>JIMF</em>, 8(1), 1–24.</li>
+            <li>Wenzel, M., Stanske, S., &amp; Lieberman, M. B. (2020). Strategic responses to crisis. <em>Strategic Management Journal</em>, 41(V1), V7–V18.</li>
+            <li>Wibowo, B., &amp; Lazuardi, E. (2016). Uji empiris mekanisme transmisi kebijakan moneter: Interest rate pass-through. <em>JEPI</em>, 16(2), 187–204.</li>
+            <li>Zuhdi, H. M., &amp; Yusuf, A. A. (2026). Tingkat pengangguran alami dan Kurva Phillips di Indonesia. <em>Iqtishaduna</em>, 7(3), 3184–3195.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Pengantar Ekonomi Makro — Modul Interaktif Pasca-UTS (Pertemuan 9–15)</strong> · Prodi S-1 Manajemen Bisnis Syariah, FEBI UIN Antasari Banjarmasin<br>
+    3 SKS · Semester 3 · Mandiri &amp; Siap GitHub Pages.
+  </footer>
+
+  <!-- Floating Footnote Popover -->
+  <div class="footnote-popover" id="footnote-popover" role="dialog" aria-modal="false" aria-label="Penjelasan Istilah">
+    <div class="pop-head">
+      <span class="stamp" id="pop-cat">Kategori</span>
+      <button type="button" class="pop-close" onclick="closePopover()" aria-label="Tutup">&times;</button>
+    </div>
+    <h4 class="pop-title" id="pop-title">Istilah</h4>
+    <p class="pop-exp" id="pop-exp"></p>
+    <p class="pop-desc" id="pop-desc"></p>
+    <a href="#glosarium" class="pop-link" onclick="jumpToGlossary(event)">Lihat detail di Glosarium Lengkap ↓</a>
+  </div>
+
+  <!-- Return Pill & Back to Top -->
+  <button type="button" class="return-pill" id="return-pill" onclick="returnToReadingPosition()">← Kembali ke posisi baca</button>
+  <button type="button" class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Kembali ke atas">↑</button>
+
+  <script>
+    /* ==========================================================================
+       1. GLOSSARY DATA (58 ENTRIES)
+       ========================================================================== */
+    const GLOSSARY = {
+      'ekonomi-terbuka': { cat: 'P9 4 Sektor', term: 'Ekonomi Terbuka', exp: 'Perekonomian Empat Sektor', desc: 'Sistem ekonomi yang melibatkan 4 pelaku: Rumah Tangga, Perusahaan, Pemerintah, dan Luar Negeri (ekspor & impor).' },
+      'injection': { cat: 'P9 4 Sektor', term: 'Injection (Suntikan)', exp: 'Aliran Masuk Pendapatan (J = I + G + X)', desc: 'Pengeluaran Investasi, Belanja Pemerintah, dan Ekspor yang mengalirkan uang masuk ke sektor perusahaan domestik.' },
+      'leakage': { cat: 'P9 4 Sektor', term: 'Leakage (Bocoran)', exp: 'Aliran Keluar Pendapatan (W = S + T + M)', desc: 'Tabungan, Pajak Bersih, dan Impor yang menarik uang keluar dari sirkulasi belanja produk dalam negeri.' },
+      'ekspor-otonom': { cat: 'P9 4 Sektor', term: 'Ekspor Otonom (X₀)', exp: 'Autonomous Exports', desc: 'Nilai ekspor yang tidak dipengaruhi pendapatan nasional domestik, melainkan daya beli negara mitra, mutu, dan kurs.' },
+      'mpm': { cat: 'P9 4 Sektor', term: 'MPM (m)', exp: 'Marginal Propensity to Import', desc: 'Proporsi tambahan belanja impor yang muncul dari setiap satu satuan kenaikan pendapatan nasional (m = ΔM / ΔY).' },
+      'net-export': { cat: 'P9 4 Sektor', term: 'Ekspor Bersih (NX)', exp: 'Net Export (X − M)', desc: 'Selisih nilai ekspor dikurangi impor. Positif berarti Surplus Perdagangan, negatif berarti Defisit Perdagangan.' },
+      'ytb': { cat: 'P9 4 Sektor', term: 'Titik Impas Perdagangan (Y_TB)', exp: 'Balanced Trade Income', desc: 'Tingkat PDB di mana ekspor tepat sama dengan impor (NX = 0), dihitung dengan rumus (X₀ − M₀) / m.' },
+      'automatic-stabilizer': { cat: 'P9 4 Sektor', term: 'Automatic Stabilizer', exp: 'Penstabil Otomatis', desc: 'Mekanisme pajak proporsional (t) dan impor proporsional (m) yang otomatis turun saat ekonomi lesu sehingga meredam kejatuhan PDB.' },
+      'impor-produktif': { cat: 'P9 4 Sektor', term: 'Impor Produktif', exp: 'Bahan Baku & Barang Modal', desc: 'Impor bahan baku/penolong (~71,9%) dan barang modal (~19,5%) yang dipakai pabrik lokal untuk berproduksi dan mengekspor kembali.' },
+      'halal-value-chain': { cat: 'Syariah & Maqashid', term: 'Halal Value Chain', exp: 'Rantai Nilai Industri Halal', desc: 'Ekosistem produksi hingga ekspor produk halal (makanan, fesyen muslim, farmasi) yang memberi surplus dagang US$31,23 M bagi RI.' },
+      'bi-rate': { cat: 'Moneter & Inflasi', term: 'BI-Rate', exp: 'Suku Bunga Acuan Bank Indonesia', desc: 'Suku bunga kebijakan bulanan RDG BI sebagai sinyal arah kebijakan moneter bagi pasar keuangan.' },
+      'puab': { cat: 'Moneter & Inflasi', term: 'PUAB / INDONIA', exp: 'Pasar Uang Antarbank', desc: 'Pasar pinjam-meminjam dana jangka sangat pendek (semalam) antarbank dengan suku bunga referensi INDONIA.' },
+      'standing-facilities': { cat: 'Moneter & Inflasi', term: 'Standing Facilities', exp: 'Koridor Suku Bunga BI (LF & DF)', desc: 'Batas atas (Lending Facility) dan batas bawah (Deposit Facility) untuk menjaga suku bunga pasar uang tetap terkendali.' },
+      'gwm': { cat: 'Moneter & Inflasi', term: 'GWM', exp: 'Giro Wajib Minimum', desc: 'Porsi minimal DPK nasabah yang wajib disimpan bank di rekening giro Bank Indonesia.' },
+      'klm': { cat: 'Moneter & Inflasi', term: 'KLM', exp: 'Kebijakan Insentif Likuiditas Makroprudensial', desc: 'Pengurangan kewajiban GWM bagi bank yang menyalurkan kredit/pembiayaan ke sektor prioritas dan UMKM.' },
+      'opt': { cat: 'Moneter & Inflasi', term: 'OPT', exp: 'Operasi Pasar Terbuka', desc: 'Transaksi jual-beli surat berharga (SRBI, SBIS, SBN, Repo) oleh BI untuk menyerap atau menyuntikkan likuiditas.' },
+      'srbi': { cat: 'Moneter & Inflasi', term: 'SRBI / SBIS', exp: 'Sekuritas Rupiah BI / Sertifikat BI Syariah', desc: 'Surat berharga terbitan BI untuk menyerap kelebihan likuiditas perbankan dan menarik aliran modal asing.' },
+      'dndf': { cat: 'Moneter & Inflasi', term: 'DNDF / NDF', exp: 'Domestic / Non-Deliverable Forward', desc: 'Instrumen transaksi valuta asing berjangka untuk lindung nilai dan stabilisasi kurs Rupiah.' },
+      'mtkm': { cat: 'Moneter & Inflasi', term: 'MTKM', exp: 'Mekanisme Transmisi Kebijakan Moneter', desc: 'Alur penjalaran ("kotak hitam") bagaimana keputusan BI-Rate memengaruhi bunga bank, investasi, konsumsi, dan inflasi.' },
+      'asymmetric-pass-through': { cat: 'Moneter & Inflasi', term: 'Asymmetric Pass-Through', exp: 'Penyesuaian Bunga Bank Tidak Simetris', desc: 'Bunga kredit bank cepat naik saat BI-Rate naik, namun sangat lambat turun saat BI-Rate diturunkan.' },
+      'time-lag': { cat: 'Moneter & Inflasi', term: 'Time Lag', exp: 'Jeda Waktu Kebijakan', desc: 'Rentang waktu sejak kebijakan diambil hingga dampaknya terasa pada inflasi/output (optimal 3 bulan di Indonesia).' },
+      'undisbursed-loan': { cat: 'Moneter & Inflasi', term: 'Undisbursed Loan', exp: 'Fasilitas Kredit Belum Ditarik', desc: 'Plafon pinjaman yang sudah disetujui bank tapi belum dicairkan perusahaan karena bunga tinggi atau ketidakpastian pasar.' },
+      'mec': { cat: 'Moneter & Inflasi', term: 'MEC', exp: 'Marginal Efficiency of Capital', desc: 'Ekspektasi tingkat pengembalian proyek investasi yang dibandingkan terhadap suku bunga kredit.' },
+      'lct': { cat: 'Moneter & Inflasi', term: 'LCT', exp: 'Local Currency Transaction', desc: 'Transaksi perdagangan antarnegara menggunakan mata uang lokal masing-masing tanpa lewat Dolar AS.' },
+      'ihk': { cat: 'Moneter & Inflasi', term: 'IHK (CPI)', exp: 'Indeks Harga Konsumen', desc: 'Indikator statistik BPS yang mengukur perubahan rata-rata harga keranjang 847 komoditas rumah tangga (SBH 2022=100).' },
+      'core-inflation': { cat: 'Moneter & Inflasi', term: 'Core Inflation', exp: 'Inflasi Inti', desc: 'Komponen inflasi persisten (bobot 65,06% IHK) yang mencerminkan daya beli dan ekspektasi harga.' },
+      'administered-prices': { cat: 'Moneter & Inflasi', term: 'Administered Prices', exp: 'Harga Diatur Pemerintah', desc: 'Komponen inflasi (bobot 19,17% IHK) yang harganya ditentukan regulasi pemerintah (BBM, listrik, cukai).' },
+      'volatile-food': { cat: 'Moneter & Inflasi', term: 'Volatile Food', exp: 'Pangan Bergejolak', desc: 'Komponen inflasi bahan makanan (bobot 15,77% IHK) yang cepat bergejolak akibat panen, cuaca, dan distribusi.' },
+      'demand-pull': { cat: 'Moneter & Inflasi', term: 'Demand-Pull Inflation', exp: 'Inflasi Tarikan Permintaan', desc: 'Harga naik karena permintaan agregat melampaui kapasitas produksi ("terlalu banyak uang mengejar sedikit barang").' },
+      'cost-push': { cat: 'Moneter & Inflasi', term: 'Cost-Push Inflation', exp: 'Inflasi Dorongan Biaya', desc: 'Harga naik akibat lonjakan biaya input produksi (BBM, pangan, kurs) yang menggeser kurva SRAS ke kiri atas.' },
+      'stagflasi': { cat: 'Moneter & Inflasi', term: 'Stagflasi', exp: 'Stagnasi + Inflasi', desc: 'Kondisi harga barang melonjak sementara output ekonomi justru menyusut dan pengangguran meningkat.' },
+      'strategi-4k': { cat: 'Moneter & Inflasi', term: 'Strategi 4K / GNPIP', exp: 'Keterjangkauan, Ketersediaan, Kelancaran, Komunikasi', desc: 'Sinergi BI dan Pemerintah (TPIP/TPID) mengendalikan inflasi pangan dari sisi pasokan.' },
+      'ihtikar': { cat: 'Syariah & Maqashid', term: 'Ihtikar', exp: 'Penimbunan Barang Pokok', desc: 'Menimbun barang kebutuhan pokok saat langka demi memicu lonjakan harga; diharamkan tegas dalam Islam (HR. Muslim).' },
+      'tathfif': { cat: 'Syariah & Maqashid', term: 'Tathfif', exp: 'Kecurangan Takaran / Timbangan', desc: 'Mengurangi takaran atau berat barang secara diam-diam saat inflasi; dilarang dalam etika bisnis syariah.' },
+      'tpak': { cat: 'Tenaga Kerja & Fiskal', term: 'TPAK', exp: 'Tingkat Partisipasi Angkatan Kerja', desc: 'Persentase penduduk usia kerja (15+ thn) yang aktif di pasar kerja (bekerja atau mencari kerja).' },
+      'tpt': { cat: 'Tenaga Kerja & Fiskal', term: 'TPT', exp: 'Tingkat Pengangguran Terbuka', desc: 'Persentase penganggur terbuka dibandingkan total angkatan kerja (Agustus 2026: 4,75%).' },
+      'setengah-pengangguran': { cat: 'Tenaga Kerja & Fiskal', term: 'Setengah Pengangguran', exp: 'Underemployed', desc: 'Pekerja dengan jam kerja < 35 jam/minggu yang masih aktif mencari atau bersedia menerima pekerjaan tambahan.' },
+      'hysteresis': { cat: 'Tenaga Kerja & Fiskal', term: 'Hysteresis', exp: 'Persistensi Pengangguran', desc: 'Pengangguran jangka pendek yang berubah menjadi jangka panjang karena keterampilan pekerja luntur.' },
+      'reservation-wage': { cat: 'Tenaga Kerja & Fiskal', term: 'Reservation Wage', exp: 'Upah Reservasi', desc: 'Batas gaji terendah yang bersedia diterima pencari kerja; di bawah batas ini ia memilih terus mencari kerja.' },
+      'skill-mismatch': { cat: 'Tenaga Kerja & Fiskal', term: 'Skill Mismatch', exp: 'Ketidaksesuaian Keterampilan', desc: 'Kesenjangan antara kompetensi lulusan (vertical/horizontal) dengan kebutuhan nyata industri.' },
+      'nairu': { cat: 'Tenaga Kerja & Fiskal', term: 'NAIRU (uₙ)', exp: 'Tingkat Pengangguran Alami', desc: 'Tingkat pengangguran alami (friksional + struktural) di mana inflasi tidak berakselerasi.' },
+      'kurva-phillips': { cat: 'Tenaga Kerja & Fiskal', term: 'Kurva Phillips', exp: 'Hubungan Inflasi & Pengangguran', desc: 'Dilema (trade-off) jangka pendek antara inflasi dan pengangguran; tidak berlaku pada jangka panjang (vertikal di NAIRU).' },
+      'kebijakan-fiskal': { cat: 'Tenaga Kerja & Fiskal', term: 'Kebijakan Fiskal', exp: 'Pengelolaan Pajak & Belanja Negara', desc: 'Langkah pemerintah mengarahkan ekonomi melalui pengaturan pajak (Tx) dan belanja APBN (G & Tr).' },
+      'fiscal-multiplier': { cat: 'Tenaga Kerja & Fiskal', term: 'Fiscal Multiplier', exp: 'Angka Pengganda Fiskal', desc: 'Daya ungkit perubahan belanja negara atau pajak terhadap peningkatan PDB.' },
+      'mpc': { cat: 'Tenaga Kerja & Fiskal', term: 'MPC (b)', exp: 'Marginal Propensity to Consume', desc: 'Proporsi dari setiap tambahan pendapatan masyarakat yang langsung dibelanjakan untuk konsumsi.' },
+      'apbn': { cat: 'Tenaga Kerja & Fiskal', term: 'APBN', exp: 'Anggaran Pendapatan dan Belanja Negara', desc: 'Rencana keuangan tahunan pemerintah Indonesia yang disahkan bersama DPR (APBN 2026: UU No. 17/2025).' },
+      'pnbp': { cat: 'Tenaga Kerja & Fiskal', term: 'PNBP', exp: 'Penerimaan Negara Bukan Pajak', desc: 'Pendapatan negara di luar pajak (SDA, layanan BLU, kekayaan negara dipisahkan).' },
+      'tkd': { cat: 'Tenaga Kerja & Fiskal', term: 'TKD', exp: 'Transfer ke Daerah', desc: 'Dana APBN yang disalurkan pemerintah pusat ke daerah untuk pemerataan pembangunan.' },
+      'keseimbangan-primer': { cat: 'Tenaga Kerja & Fiskal', term: 'Keseimbangan Primer', exp: 'Primary Balance', desc: 'Selisih pendapatan negara dikurangi belanja negara di luar pembayaran bunga utang.' },
+      'israf': { cat: 'Syariah & Maqashid', term: 'Israf', exp: 'Pemborosan / Berlebih-lebihan', desc: 'Penggunaan anggaran atau sumber daya secara mubazir tanpa manfaat jelas; dilarang dalam pengelolaan harta publik Islam.' },
+      'hdi': { cat: 'Pertumbuhan & Siklus', term: 'HDI / IPM', exp: 'Human Development Index', desc: 'Indeks UNDP (skala 0–1) dari 3 dimensi: Kesehatan (harapan hidup), Pendidikan, dan Standar Hidup Layak.' },
+      'ihdi': { cat: 'Pertumbuhan & Siklus', term: 'IHDI', exp: 'Inequality-adjusted HDI', desc: 'Skor HDI yang sudah didiskon oleh ketimpangan distribusi kesehatan, pendidikan, dan pendapatan.' },
+      'steady-state': { cat: 'Pertumbuhan & Siklus', term: 'Steady State', exp: 'Kondisi Mapan Model Solow', desc: 'Titik keseimbangan ketika investasi baru hanya cukup mengganti penyusutan modal, sehingga butuh inovasi untuk terus tumbuh.' },
+      'tfp': { cat: 'Pertumbuhan & Siklus', term: 'TFP', exp: 'Total Factor Productivity', desc: 'Efisiensi dan kemajuan teknologi yang membuat modal dan tenaga kerja yang sama menghasilkan output lebih besar.' },
+      'resource-curse': { cat: 'Pertumbuhan & Siklus', term: 'Resource Curse', exp: 'Kutukan Sumber Daya Alam', desc: 'Paradoks negara kaya tambang/minyak yang gagal sejahtera karena mengabaikan pendidikan, kesehatan, dan manufaktur.' },
+      'al-falah': { cat: 'Syariah & Maqashid', term: 'Al-Falah', exp: 'Kesejahteraan Hakiki Dunia-Akhirat', desc: 'Tujuan akhir pembangunan ekonomi Islam melalui penjagaan 5 pilar Maqashid Syariah.' },
+      'siklus-bisnis': { cat: 'Pertumbuhan & Siklus', term: 'Siklus Bisnis', exp: 'Business Cycles', desc: 'Fluktuasi berkala PDB riil melalui 4 fase: Ekspansi, Puncak (Peak), Resesi, dan Palung (Trough).' },
+      'leading-lagging': { cat: 'Pertumbuhan & Siklus', term: 'Leading vs Lagging Indicators', exp: 'Indikator Pendahulu vs Tertinggal', desc: 'Leading (IKK, PMI-BI) memberi sinyal dini sebelum resesi; Lagging (PDB, TPT, NPL) baru mengonfirmasi setelah terjadi.' },
+      'maqashid': { cat: 'Syariah & Maqashid', term: 'Maqashid Syariah', exp: '5 Pilar Tujuan Hukum Islam', desc: 'Penjagaan terhadap Agama (Din), Jiwa (Nafs), Akal (‘Aql), Keturunan (Nasl), dan Harta (Mal) sebagai kompas ekonomi.' }
+    };
+
+    /* ==========================================================================
+       2. INTERACTIVE DATA
+       ========================================================================== */
+    const FLOW_HINTS = [
+      '<strong>1. Sektor Rumah Tangga:</strong> Pemilik faktor produksi yang menerima pendapatan (Y), lalu membelanjakan produk lokal (Cdn), menabung (S), bayar pajak (T), dan beli barang impor (M).',
+      '<strong>2. Sektor Perusahaan:</strong> Memproduksi barang/jasa (PDB = Y) dan menerima aliran suntikan dari Investasi (I), Belanja Pemerintah (G), serta penerimaan Ekspor (X).',
+      '<strong>3. Sektor Pemerintah:</strong> Menarik pajak bersih (T = Tx − Tr) sebagai bocoran, lalu menyuntikkannya kembali lewat belanja negara (G).',
+      '<strong>4. Sektor Luar Negeri:</strong> Membeli produk kita (Ekspor X = suntikan masuk) dan menjual produk luar negeri ke kita (Impor M = bocoran keluar).',
+      '<strong>Aliran Bocoran (W = S + T + M):</strong> Uang yang keluar dari sirkulasi belanja produk domestik. Makin besar bocoran, makin kecil efek pengganda.',
+      '<strong>Aliran Suntikan (J = I + G + X):</strong> Uang baru yang mendorong produksi perusahaan. Keseimbangan tercapai tepat saat J = W!'
+    ];
+
+    const PRESETS_4S = [
+      { a:730, b:0.60, t0:1200, t:0, tr:150, i:2085, g:495, x:1515, m0:920, m:0.10, unit:'Rp Triliun', note:'Kalibrasi Data PDB BPS Tw II-2026 (Pajak Tetap): Neraca dagang defisit −Rp60 T karena Y* (6.550) melampaui titik impas Y_TB (5.950).' },
+      { a:730, b:0.60, t0:1200, t:0, tr:150, i:2085, g:495, x:1635, m0:890, m:0.10, unit:'Rp Triliun', note:'Skenario Surplus Halal (ΔX=+120) & Substitusi Impor (ΔM₀=−30): PDB melonjak +Rp300 T ke 6.850 T dan neraca berbalik Surplus +Rp60 T!' },
+      { a:60, b:0.75, t0:80, t:0.20, tr:20, i:380, g:144, x:283, m0:97, m:0.10, unit:'Miliar US$', note:'Kalibrasi Data Tahunan BPS 2025 (Pajak Proporsional t=0,20): Surplus +US$41 M, terbukti J = W = US$807 M.' },
+      { a:60, b:0.75, t0:80, t:0.20, tr:20, i:380, g:144, x:268, m0:137, m:0.10, unit:'Miliar US$', note:'Guncangan Defisit Migas (ΔX=−15, ΔM₀=+40): PDB turun −US$110 M ke 1.340 M. Berkat Automatic Stabilizer (t & m), kejatuhan tertahan separuhnya (tanpa t & m: k=4,00, jatuh −US$220 M)!' }
+    ];
+
+    const MTKM_STEPS = [
+      { tag: 'Tahap 1 · Pasar Uang', title: 'BI-Rate & Operasi Pasar Terbuka (OPT)', body: 'Saat RDG BI menaikkan BI-Rate (misal ke 5,75%) dan imbal hasil SRBI, sinyal pengetatan langsung bekerja di pasar uang.' },
+      { tag: 'Tahap 2 · Perbankan (ALMA)', title: 'Suku Bunga PUAB/INDONIA & Kredit Bank', body: 'Bunga antarbank harian (INDONIA) naik. Bank menaikkan bunga deposito agar nasabah tidak kabur, lalu menaikkan Suku Bunga Dasar Kredit (SBDK).' },
+      { tag: 'Tahap 3 · Sektor Riil (Bisnis)', title: 'Keputusan Investasi (MEC vs. Biaya Modal)', body: 'Jika bunga kredit naik melampaui perkiraan untung proyek (MEC), pengusaha menunda ekspansi sehingga undisbursed loan membengkak.' },
+      { tag: 'Tahap 4 · Rumah Tangga', title: 'Konsumsi (Substitution & Income Effect)', body: 'Bunga KPR/cicilan naik sementara bunga deposito menarik: keluarga menunda belanja barang mahal dan memilih menabung.' },
+      { tag: 'Tahap 5 · Ekonomi Terbuka', title: 'Saluran Nilai Tukar (Capital Inflows)', body: 'Bunga domestik tinggi menarik modal asing masuk ke SRBI/SBN, menjaga kurs Rupiah stabil sehingga meredam imported inflation.' },
+      { tag: 'Tahap 6 · Sasaran Akhir', title: 'Permintaan Agregat Mereda & Harga Stabil', body: 'Gabungan melambatnya investasi, konsumsi kredit, dan stabilnya harga impor membuat inflasi kembali terkendali di dalam sasaran BI.' }
+    ];
+
+    const KATERING_DATA = [
+      { badge: 'Kondisi Normal (Keseimbangan Awal)', badgeClass: 'positive', title: 'Hari Biasa di Sekitar Kampus UIN Antasari', body: 'Dapur Katering Halal “Barakah” beroperasi normal memasak 200 porsi nasi ayam bakar per hari dengan modal Rp15.000/porsi dan harga jual Rp20.000/porsi.', harga: 'Rp20.000 / porsi', output: '200 porsi / hari', kurva: 'Titik Ekuilibrium Awal (AD₀ = SRAS₀)' },
+      { badge: 'Demand-Pull Inflation (Tarikan Permintaan)', badgeClass: 'navy', title: 'Momen Pekan Wisuda & Pencairan Beasiswa', body: 'Pesanan membludak jadi 500 porsi/hari sementara kapasitas dapur terbatas. Pembeli berebut dan rela bayar lebih mahal. Pemilik menaikkan harga dan lembur dapur.', harga: 'Naik Rp20.000 → Rp25.000', output: 'Naik 200 → 250 porsi', kurva: 'Kurva AD geser ke kanan atas' },
+      { badge: 'Cost-Push Inflation / Stagflasi (Dorongan Biaya)', badgeClass: 'error', title: 'Musim Banjir, Cabai Langka & BBM/LPG Naik', body: 'Suasana kampus normal, tapi banjir memutus pasokan pangan & BBM naik. Modal masak melonjak Rp15.000 → Rp21.000/porsi. Harga terpaksa naik, tapi mahasiswa jarang beli.', harga: 'Naik Rp20.000 → Rp25.000', output: 'Turun 200 → 120 porsi', kurva: 'Kurva SRAS geser ke kiri atas' }
+    ];
+
+    const JIGSAW_DATA = [
+      { badge: 'Ahli 1 · Jangka Pendek / Transisional', badgeClass: 'navy', title: 'Pengangguran Friksional (Frictional Unemployment)', body: 'Muncul karena jeda waktu cari kerja, asimetri info lowongan, dan reservation wage. Lowongan ada dan skill cocok, hanya butuh proses seleksi.', data: 'Agu 2026: 880 rb sarjana & 2,38 jt SMA (32,31%) menganggur; durasi cari kerja 3,37–12 bulan.', solusi: 'Portal info kerja digital, pusat karier kampus, & Magang Hub Kemnaker.' },
+      { badge: 'Ahli 2 · Jangka Menengah–Panjang', badgeClass: 'error', title: 'Pengangguran Struktural (Structural Unemployment)', body: 'Akibat skill mismatch (vertikal/horizontal), otomatisasi AI, dan kekakuan upah riil. Tidak selesai hanya dengan info lowongan—butuh reskilling.', data: 'WEF 2025: 92 jt kerja hilang, 170 jt baru, 40% pangkas posisi rutin AI. RI: TPT SMK tertinggi (8,63% nas / 12,19% Jabar), 68,4% field mismatch.', solusi: 'Link & match kurikulum vokasi, BLK reskilling, & wakaf/zakat produktif.' },
+      { badge: 'Ahli 3 · Lesunya Permintaan Agregat', badgeClass: '', title: 'Pengangguran Siklikal (Cyclical Unemployment)', body: 'Saat permintaan pasar anjlok sementara gaji pokok kaku ke bawah (sticky wages), perusahaan terpaksa efisiensi & PHK massal.', data: 'Tech Winter (GoTo 1.900 staf). Kemnaker PHK: 77.965 (2024) → 88.519 (2025) → 72.336 klaim JKP (Jan–Okt 2026, Jabar 14.694).', solusi: 'Stabilisasi permintaan makro, manfaat JKP, & etika efisiensi syariah.' }
+    ];
+
+    const PHILLIPS_HINTS = [
+      '<strong>1. Jangka Pendek (SRPC):</strong> Ada dilema (trade-off): menggenjot belanja agar pengangguran turun cenderung memicu inflasi upah dan harga.',
+      '<strong>2. Jangka Panjang (LRPC Vertikal di NAIRU):</strong> Menurut Friedman–Phelps, trade-off tidak berlaku jangka panjang. Revisi ekspektasi inflasi mengembalikan pengangguran ke uₙ dengan inflasi lebih tinggi.',
+      '<strong>3. Stagflasi (Supply Shock νₜ &gt; 0):</strong> Lonjakan harga energi/pangan menggeser SRPC ke kanan atas sehingga inflasi dan pengangguran naik bersamaan!',
+      '<strong>4. Realitas Indonesia (Flat Curve):</strong> Kurva RI datar (r = +0,12) karena melimpahnya pekerja informal (57,93%) & setengah penganggur (12,84 jt) serta dominasi inflasi pangan/cost-push.'
+    ];
+
+    const CYCLE_HINTS = [
+      '<strong>1. Ekspansi:</strong> PDB tumbuh kuat, belanja ramai, rekrutmen tinggi. Risiko: perusahaan sering terlalu agresif berutang.',
+      '<strong>2. Puncak (Peak):</strong> Kapasitas penuh, inflasi mulai memanas, bank sentral mulai menaikkan suku bunga (rem moneter).',
+      '<strong>3. Resesi:</strong> PDB riil turun 2 kuartal berturut-turut, daya beli anjlok, kredit macet (NPL) naik, banyak gagal bayar.',
+      '<strong>4. Palung (Trough):</strong> Titik terendah sebelum pemulihan (dibantu stimulus fiskal & pelonggaran moneter). Jika sangat dalam/lama disebut Depresi.'
+    ];
+
+    const MITIGASI_DATA = [
+      { tag: 'Pilar 1 · Rantai Pasok (Gulati et al., 2010)', title: 'Substitusi Bahan Baku Lokal & Retensi Staf Tanpa PHK Massal', body: 'Kurangi ketergantungan 65% impor USD dengan pati/tepung lokal, turunkan inventory days dari 83 ke 40 hari untuk cairkan kas. Hindari PHK massal—riset HBR membuktikan perusahaan yang cuma PHK hanya punya peluang 11% unggul pascaresesi!' },
+      { tag: 'Pilar 2 · Keuangan Syariah (Triwibowo et al., 2022)', title: 'Refinancing ke Bank Syariah & Rescheduling Utang Valas', body: 'Alihkan utang konvensional Rp420 M bunga mengambang (11,50%) ke pembiayaan syariah (margin tetap/bagi hasil) yang secara empiris lebih tahan lonjakan BI-Rate. Negosiasikan rescheduling utang USD 8 juta.' },
+      { tag: 'Pilar 3 · Pemasaran (Pearce & Michael 4P)', title: 'Kemasan Hemat (Value Pack) & Distribusi Digital Tunai', body: 'Luncurkan kemasan hemat ramah kantong di tengah inflasi 6,80% (IKK 84,0), dan perluas e-commerce/grosir tunai untuk memotong piutang hipermarket 75–90 hari.' },
+      { tag: 'Pilar 4 · Rasionalisasi & Ekspor (Wenzel et al., 2020)', title: 'Selective Exit Lini Merugi & Natural Hedge Ekspor Halal', body: 'Hentikan sementara lini frozen food premium boros impor, fokus ke mi/biskuit. Manfaatkan kurs Rp17.450/USD untuk ekspor produk halal guna meraih pemasukan USD (natural hedge).' }
+    ];
+
+    const QUIZ_DATA = [
+      { topic: 'P9', q: '1. [P9] Mengapa Angka Pengganda (Multiplier) perekonomian terbuka 4 sektor selalu lebih kecil daripada perekonomian tertutup 3 sektor?', opts: ['Karena ekspor selalu bernilai nol.', 'Karena adanya tambahan lubang bocoran ke luar negeri melalui impor terpengaruh (MPM / m) pada penyebut rumus 1/(1−b+m).', 'Karena pemerintah tidak memungut pajak di ekonomi terbuka.'], ans: 1, why: 'Sebagian kenaikan pendapatan mengalir keluar negeri untuk membeli barang impor (mY), sehingga daya dorong perputaran konsumsi domestik mengecil.' },
+      { topic: 'P9', q: '2. [P9] Data BPS Juli 2026 menunjukkan >91% impor RI berupa bahan baku/penolong dan barang modal. Apa dampak jika impor bahan baku dipotong drastis tanpa kesiapan industri lokal?', opts: ['Kapasitas produksi pabrik domestik dan ekspor nonmigas justru ikut terganggu/turun.', 'Semua pabrik lokal langsung melipatgandakan ekspor besok harinya.', 'Tidak ada pengaruh sama sekali terhadap industri manufaktur.'], ans: 0, why: 'Paradoks impor produktif: bahan baku dan mesin impor menjadi input hulu yang menggerakkan produksi manufaktur dan ekspor nonmigas Indonesia.' },
+      { topic: 'P10', q: '3. [P10] Pada RDG Oktober 2026, BI menahan BI-Rate di 5,75% dan menaikkan Deposit Facility ke 5,00%, namun menurunkan GWM 200 bps. Strategi apakah ini?', opts: ['Kebijakan moneter ekspansif murni.', 'Bauran kebijakan terkalibrasi (ketat di suku bunga untuk jaga kurs/inflasi, longgar di GWM untuk likuiditas bank).', 'Kebijakan fiskal kontraktif.'], ans: 1, why: 'BI memisahkan instrumen harga (suku bunga ketat jaga Rupiah Rp17.985/USD) dan kuantitas (GWM turun 200 bps untuk tutup celah kredit 13,26% vs DPK 8,22%).' },
+      { topic: 'P10', q: '4. [P10] Menurut temuan empiris Wibowo & Lazuardi (2016), apa yang dimaksud dengan asymmetric interest rate pass-through di perbankan Indonesia?', opts: ['Bunga kredit cepat naik saat BI-Rate naik, namun lambat turun saat BI-Rate turun.', 'Bunga kredit selalu sama persis dengan BI-Rate setiap hari.', 'Bank syariah wajib menaikkan bunga deposito dua kali lipat.'], ans: 0, why: 'Kekakuan bunga kredit ke bawah (downward rigid) terbukti di awal 2026 saat BI-Rate turun 100 bps namun bunga kredit hanya turun 44 bps.' },
+      { topic: 'P11', q: '5. [P11] Lonjakan inflasi Indonesia 2022 (5,51% yoy) ditandai Administered Prices 13,34% dan Volatile Food 11,47% (Jul), sedangkan Inflasi Inti hanya 3,36%. Akar dominannya adalah...', opts: ['Demand-Pull Inflation murni.', 'Cost-Push Inflation (guncangan biaya BBM & pasokan pangan).', 'Deflasi struktural.'], ans: 1, why: 'Lonjakan BBM dan pangan menggeser kurva SRAS ke kiri atas (cost-push), sementara inflasi inti tetap moderat.' },
+      { topic: 'P11', q: '6. [P11] Dalam tipologi inflasi Taqiyuddin Al-Maqrizi, praktik penimbunan barang pokok (ihtikar) untuk menciptakan kelangkaan semu termasuk kategori...', opts: ['Natural Inflation', 'Human Error Inflation', 'Core Inflation'], ans: 1, why: 'Ihtikar adalah perilaku menyimpang manusia yang merusak pasar dan diharamkan tegas dalam hadis (HR. Muslim).' },
+      { topic: 'P12', q: '7. [P12] Lulusan baru S-1 menolak tawaran kerja di bawah batas gaji harapannya (reservation wage) sambil menunggu seleksi 4 bulan di bank syariah. Ia termasuk...', opts: ['Pengangguran Siklikal', 'Pengangguran Struktural', 'Pengangguran Friksional'], ans: 2, why: 'Jeda waktu pencarian kerja dan faktor reservation wage adalah ciri utama pengangguran friksional.' },
+      { topic: 'P12', q: '8. [P12] Mengapa Kurva Phillips di Indonesia secara empiris cenderung datar (flat)?', opts: ['Karena tidak ada pekerja sektor informal di Indonesia.', 'Karena melimpahnya pekerja informal (57,93%) & setengah penganggur (12,84 jt) serta dominasi inflasi pangan/cost-push.', 'Karena semua upah naik dua kali lipat setiap bulan.'], ans: 1, why: 'Cadangan tenaga kerja informal menahan lonjakan upah saat TPT turun, sementara inflasi banyak digerakkan sisi penawaran.' },
+      { topic: 'P13', q: '9. [P13] Jika MPC (b) = 0,75, berapakah Angka Pengganda Belanja Pemerintah langsung (1 / (1 − b))?', opts: ['2 kali', '3 kali', '4 kali'], ans: 2, why: '1 / (1 − 0,75) = 1 / 0,25 = 4 kali.' },
+      { topic: 'P13', q: '10. [P13] Meskipun ada efisiensi belanja birokrasi Rp306,69 T (Inpres 1/2025), mengapa APBN 2026 tetap bersifat fiskal EKSPANSIF?', opts: ['Karena defisit melebar ke −2,68% PDB (Rp689,1 T), keseimbangan primer negatif melebar, dan dana efisiensi direalokasi ke program prioritas (MBG).', 'Karena pemerintah menghapus seluruh pajak.', 'Karena Transfer ke Daerah naik 50%.'], ans: 0, why: 'Efisiensi tersebut adalah realokasi internal (spending better), bukan pemangkasan defisit.' },
+      { topic: 'P14', q: '11. [P14] Dalam Model Pertumbuhan Solow, mengapa negara tidak bisa selamanya mengandalkan pembangunan modal fisik (gedung/mesin) saja?', opts: ['Karena modal fisik tidak pernah menyusut.', 'Karena modal fisik terkena decreasing returns dan penyusutan hingga mentok di Steady State; butuh modal manusia & inovasi teknologi.', 'Karena teknologi dilarang dalam Model Solow.'], ans: 1, why: 'Satu-satunya mesin pertumbuhan berkelanjutan setelah titik Steady State adalah kemajuan teknologi (TFP) yang ditopang modal manusia.' },
+      { topic: 'P14', q: '12. [P14] Guinea Khatulistiwa dan Vietnam punya GNI/kapita hampir sama (~USD 13.000), tapi HDI Vietnam unggul 40 peringkat. Akar masalah di Guinea Khatulistiwa adalah...', opts: ['Resource Curse (enklave minyak lepas pantai) dan minimnya belanja kesehatan & pendidikan.', 'Vietnam tidak punya penduduk usia kerja.', 'Guinea Khatulistiwa tidak punya sumber daya alam.'], ans: 0, why: 'Ekstraksi minyak padat modal asing tidak menyerap tenaga kerja lokal dan tidak dikonversi menjadi layanan kesehatan/pendidikan publik.' },
+      { topic: 'P15', q: '13. [P15] Pada kasus PT BPN Tbk, indikator manakah yang sudah membunyikan "alarm dini" (leading indicators) sejak Q3 2025?', opts: ['Angka PDB Kuartalan dan Tingkat Pengangguran (TPT).', 'Penurunan PMI-BI (ke 49,5) dan Indeks Keyakinan Konsumen / IKK (ke 112,0).', 'Rasio Kredit Macet (NPL) perbankan.'], ans: 1, why: 'PMI-BI dan IKK adalah leading indicators yang turun sebelum PDB terkontraksi negatif di Q2–Q3 2026.' },
+      { topic: 'P15', q: '14. [P15] Mengapa tim konsultan menyarankan PT BPN Tbk menghindari PHK massal dan beralih ke pembiayaan syariah?', opts: ['Riset Gulati et al. membuktikan perusahaan yang cuma PHK hanya punya peluang 11% unggul pascaresesi, dan pembiayaan syariah lebih tahan lonjakan BI-Rate.', 'Karena PHK massal otomatis menaikkan harga karet dunia.', 'Karena bank syariah tidak memerlukan perjanjian tertulis.'], ans: 0, why: 'Retensi keterampilan pekerja menjaga daya saing saat pemulihan, sedangkan pembiayaan syariah meredam guncangan bunga mengambang.' }
+    ];
+
+    const CPMK_ITEMS = [
+      'Sub-CPMK 6 (Pertemuan 9): Mampu menganalisis aliran 4 sektor, menghitung keseimbangan Y* & multiplier terbuka, serta bedah neraca dagang BPS.',
+      'Sub-CPMK 8 (Pertemuan 10): Mampu menjelaskan 3 instrumen moneter, 6 tahap MTKM, dan analisis RDG BI Okt 2026.',
+      'Sub-CPMK 9 (Pertemuan 11): Mampu menghitung IHK & inflasi (m-to-m / y-on-y), membedakan Demand-Pull vs Cost-Push, & Strategi 4K.',
+      'Sub-CPMK 10 (Pertemuan 12): Mampu menghitung TPAK/TPT, membedakan 3 jenis pengangguran, & menganalisis Kurva Phillips RI.',
+      'Sub-CPMK 11 (Pertemuan 13): Mampu menjelaskan 3 fungsi APBN, menghitung Fiscal Multiplier, & membedah postur APBN 2026.',
+      'Sub-CPMK 12 (Pertemuan 14): Mampu membedakan pertumbuhan vs pembangunan, memahami Model Solow, & kasus Growth without Development.',
+      'Sub-CPMK 13 (Pertemuan 15): Mampu memetakan 4 fase siklus bisnis, Leading vs Lagging indicators, & merancang mitigasi resesi syariah.'
+    ];
+
+    /* ==========================================================================
+       3. STATE & THEME
+       ========================================================================== */
+    const STORAGE_KEY = 'pem_pasca_uts_p9_15_v1';
+    let appState = {
+      theme: 'light',
+      footnotesMinimal: false,
+      checklist: [false, false, false, false, false, false, false],
+      notes: ''
+    };
+    let activeGlossCat = 'all';
+    let activeQuizFilter = 'all';
+    let activePopoverTerm = null;
+    let savedScrollY = null;
+    let quizAnswers = {};
+    let p9Mode = 'neraca';
+    let p14Mode = 'hdi';
+    let bpnMode = 'makro';
+    let s4Unit = 'Rp Triliun';
+    let s4Note = '';
+    let charts = {};
+    let timerSeconds = 20 * 60;
+    let timerPreset = 20;
+    let timerLabel = 'Tahap 1: Mandat';
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) appState = { ...appState, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      persistState();
+    }
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      const ic = document.getElementById('theme-icon');
+      if (ic) ic.textContent = appState.theme === 'dark' ? '☀️' : '🌙';
+      initAllCharts();
+    }
+    function toggleFootnoteHighlight() {
+      appState.footnotesMinimal = !appState.footnotesMinimal;
+      document.body.classList.toggle('footnotes-minimal', appState.footnotesMinimal);
+      document.getElementById('btn-toggle-footnotes').classList.toggle('active-toggle', !appState.footnotesMinimal);
+      persistState();
+    }
+
+    /* ==========================================================================
+       4. FOOTNOTE POPOVER & GLOSSARY JUMP
+       ========================================================================== */
+    function numberInlineTerms() {
+      const refs = document.querySelectorAll('.term-ref');
+      const seen = {};
+      let counter = 1;
+      refs.forEach(el => {
+        const key = el.dataset.term;
+        if (!GLOSSARY[key]) return;
+        if (!seen[key]) seen[key] = counter++;
+        if (!el.querySelector('sup')) {
+          const sup = document.createElement('sup');
+          sup.textContent = seen[key];
+          el.appendChild(sup);
+        }
+        el.addEventListener('click', (e) => { e.stopPropagation(); openPopover(el, key); });
+      });
+    }
+    function openPopover(anchorEl, key) {
+      const d = GLOSSARY[key];
+      if (!d) return;
+      activePopoverTerm = key;
+      document.getElementById('pop-cat').textContent = d.cat;
+      document.getElementById('pop-title').textContent = d.term;
+      document.getElementById('pop-exp').textContent = d.exp;
+      document.getElementById('pop-desc').textContent = d.desc;
+      const pop = document.getElementById('footnote-popover');
+      pop.classList.add('open');
+      if (window.innerWidth > 640) {
+        const rect = anchorEl.getBoundingClientRect();
+        const popW = Math.min(375, window.innerWidth - 24);
+        let left = Math.max(12, Math.min(rect.left + rect.width / 2 - popW / 2, window.innerWidth - popW - 12));
+        let top = rect.bottom + 10;
+        if (top + 220 > window.innerHeight) top = Math.max(64, rect.top - 215);
+        pop.style.left = `${left}px`;
+        pop.style.top = `${top}px`;
+      }
+    }
+    function closePopover() { document.getElementById('footnote-popover').classList.remove('open'); }
+    function jumpToGlossary(e) {
+      e.preventDefault();
+      if (!activePopoverTerm) return;
+      savedScrollY = window.scrollY;
+      closePopover();
+      activeGlossCat = 'all';
+      document.getElementById('glossary-search').value = '';
+      document.querySelectorAll('#glossary-filters .pill-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      renderGlossary();
+      const card = document.getElementById(`gloss-${activePopoverTerm}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('pulse-highlight');
+        setTimeout(() => card.classList.remove('pulse-highlight'), 2400);
+      }
+      document.getElementById('return-pill').classList.add('show');
+    }
+    function returnToReadingPosition() {
+      if (savedScrollY !== null) { window.scrollTo({ top: savedScrollY, behavior: 'smooth' }); savedScrollY = null; }
+      document.getElementById('return-pill').classList.remove('show');
+    }
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('footnote-popover');
+      if (pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('.term-ref')) closePopover();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopover(); });
+
+    /* ==========================================================================
+       5. INTERACTIVE WORKBENCHES & CALCULATORS
+       ========================================================================== */
+    function selectFlowNode(idx) { document.getElementById('flow-hint').innerHTML = FLOW_HINTS[idx]; }
+
+    function loadPreset4Sektor(idx, btn) {
+      if (btn) { btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      const p = PRESETS_4S[idx];
+      s4Unit = p.unit; s4Note = p.note;
+      ['a','b','t0','t','tr','i','g','x','m0','m'].forEach(k => document.getElementById(`s4-${k}`).value = p[k]);
+      calc4Sektor();
+    }
+    function calc4Sektor() {
+      const g = k => Number(document.getElementById(`s4-${k}`).value) || 0;
+      const a=g('a'), b=g('b'), t0=g('t0'), t=g('t'), tr=g('tr'), i=g('i'), gv=g('g'), x=g('x'), m0=g('m0'), m=g('m');
+      const denom = 1 - b*(1 - t) + m;
+      const denomClosed = 1 - b*(1 - t);
+      if (denom <= 0) return;
+      const num = a - b*(t0 - tr) + i + gv + x - m0;
+      const Y = num / denom;
+      const Tx = t0 + t*Y;
+      const T = Tx - tr;
+      const Yd = Y - T;
+      const C = a + b*Yd;
+      const S = Yd - C;
+      const M = m0 + m*Y;
+      const NX = x - M;
+      const Ytb = m > 0 ? (x - m0) / m : 0;
+      const J = i + gv + x;
+      const W = S + T + M;
+      const kOpen = 1 / denom;
+      const kClosed = denomClosed > 0 ? 1 / denomClosed : 0;
+      const badgeCls = NX > 0.01 ? 'positive' : (NX < -0.01 ? 'error' : 'navy');
+      const statusTxt = NX > 0.01 ? 'SURPLUS PERDAGANGAN' : (NX < -0.01 ? 'DEFISIT PERDAGANGAN' : 'SEIMBANG');
+      const fmt = v => v.toFixed(1).replace('.', ',');
+      document.getElementById('s4-result').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between;">
+          <span class="stamp ${badgeCls}">Status NX: ${statusTxt} (${NX>=0?'+':''}${fmt(NX)} ${s4Unit})</span>
+          <span class="stamp navy">Verifikasi J = W : ${fmt(J)} = ${fmt(W)} ✓</span>
+        </div>
+        <div class="kv-grid" style="border-top:0; padding-top:0.2rem;">
+          <div class="kv-item"><span class="kv-label">Pendapatan Keseimbangan (Y*)</span><span class="kv-value" style="font-size:1.18rem; color:var(--emerald);">${fmt(Y)} ${s4Unit}</span></div>
+          <div class="kv-item"><span class="kv-label">Konsumsi (C) &amp; Tabungan (S)</span><span class="kv-value">C=${fmt(C)} | S=${fmt(S)}</span></div>
+          <div class="kv-item"><span class="kv-label">Impor (M*) &amp; Titik Impas (Y_TB)</span><span class="kv-value">M*=${fmt(M)} | Y_TB=${fmt(Ytb)}</span></div>
+          <div class="kv-item"><span class="kv-label">Multiplier Terbuka vs Tertutup</span><span class="kv-value">${kOpen.toFixed(2).replace('.',',')}× vs ${kClosed.toFixed(2).replace('.',',')}×</span></div>
+        </div>
+        <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">${s4Note}</p>`;
+    }
+
+    function filterMoneterTable(mode, btn) {
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.col-mon-exp').forEach(el => el.classList.toggle('col-dimmed', mode === 'con'));
+      document.querySelectorAll('.col-mon-con').forEach(el => el.classList.toggle('col-dimmed', mode === 'exp'));
+    }
+
+    function selectMtkm(idx) {
+      for (let i = 0; i < 6; i++) document.getElementById(`mtkm-tab-${i}`).classList.toggle('active', i === idx);
+      const s = MTKM_STEPS[idx];
+      document.getElementById('mtkm-detail').innerHTML = `<div><span class="stamp navy">${s.tag}</span></div><h4 class="subhead-caslon" style="margin:0;">${s.title}</h4><p style="margin:0;">${s.body}</p>`;
+    }
+
+    function switchIhkTab(num) {
+      document.getElementById('ihk-tab-1').style.display = num === 1 ? 'grid' : 'none';
+      document.getElementById('ihk-tab-2').style.display = num === 2 ? 'grid' : 'none';
+      document.getElementById('btn-ihk-soal1').classList.toggle('active', num === 1);
+      document.getElementById('btn-ihk-soal2').classList.toggle('active', num === 2);
+    }
+    function resetIhk1() {
+      const vals = { 'p-beras-22':12000,'p-beras-23':13200,'p-beras-n24':13800,'p-beras-d24':14000,'p-minyak-22':15000,'p-minyak-23':16500,'p-minyak-n24':17000,'p-minyak-d24':17500,'p-bbm-22':10000,'p-bbm-23':10000,'p-bbm-n24':10400,'p-bbm-d24':10480 };
+      Object.entries(vals).forEach(([id, v]) => document.getElementById(id).value = v);
+      calcIhk1();
+    }
+    function calcIhk1() {
+      const g = id => Number(document.getElementById(id).value) || 0;
+      const b22 = 50*g('p-beras-22') + 10*g('p-minyak-22') + 25*g('p-bbm-22');
+      const b23 = 50*g('p-beras-23') + 10*g('p-minyak-23') + 25*g('p-bbm-23');
+      const bn24 = 50*g('p-beras-n24') + 10*g('p-minyak-n24') + 25*g('p-bbm-n24');
+      const bd24 = 50*g('p-beras-d24') + 10*g('p-minyak-d24') + 25*g('p-bbm-d24');
+      const ihk23 = b22 ? (b23/b22)*100 : 0;
+      const ihkn24 = b22 ? (bn24/b22)*100 : 0;
+      const ihkd24 = b22 ? (bd24/b22)*100 : 0;
+      const mtm = ihkn24 ? ((ihkd24 - ihkn24)/ihkn24)*100 : 0;
+      const yoy = ihk23 ? ((ihkd24 - ihk23)/ihk23)*100 : 0;
+      document.getElementById('ihk1-result').innerHTML = `
+        <div class="kv-grid" style="border-top:0; padding-top:0;">
+          <div class="kv-item"><span class="kv-label">Biaya 2022 (Dasar)</span><span class="kv-value">Rp${b22.toLocaleString('id-ID')} (IHK 100,00)</span></div>
+          <div class="kv-item"><span class="kv-label">IHK Des 2023</span><span class="kv-value">${ihk23.toFixed(2).replace('.',',')}</span></div>
+          <div class="kv-item"><span class="kv-label">IHK Nov 2024</span><span class="kv-value">${ihkn24.toFixed(2).replace('.',',')}</span></div>
+          <div class="kv-item"><span class="kv-label">IHK Des 2024</span><span class="kv-value" style="color:var(--gold-dark);">${ihkd24.toFixed(2).replace('.',',')}</span></div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><span class="kv-label">Inflasi Bulanan (m-to-m) Des 2024</span><span class="kv-value" style="color:var(--emerald); font-size:1.15rem;">${mtm.toFixed(2).replace('.',',')}%</span></div>
+          <div class="kv-item"><span class="kv-label">Inflasi Tahunan (y-on-y) Des 2024</span><span class="kv-value" style="color:var(--crimson); font-size:1.15rem;">${yoy.toFixed(2).replace('.',',')}%</span></div>
+        </div>`;
+    }
+    function calcIhk2() {
+      const d23 = Number(document.getElementById('bps-d23').value) || 1;
+      const n24 = Number(document.getElementById('bps-n24').value) || 1;
+      const d24 = Number(document.getElementById('bps-d24').value) || 1;
+      const mtm = ((d24 - n24)/n24)*100;
+      const yoy = ((d24 - d23)/d23)*100;
+      const inTarget = yoy >= 1.5 && yoy <= 3.5;
+      document.getElementById('ihk2-result').innerHTML = `
+        <div class="kv-grid" style="border-top:0; padding-top:0;">
+          <div class="kv-item"><span class="kv-label">Inflasi Bulanan (m-to-m)</span><span class="kv-value" style="font-size:1.15rem;">${mtm.toFixed(2).replace('.',',')}%</span></div>
+          <div class="kv-item"><span class="kv-label">Inflasi Tahunan (y-on-y)</span><span class="kv-value" style="font-size:1.15rem; color:${inTarget?'var(--emerald)':'var(--crimson)'};">${yoy.toFixed(2).replace('.',',')}%</span></div>
+          <div class="kv-item"><span class="kv-label">Status Sasaran BI (2,5% ± 1%)</span><span class="kv-value">${inTarget ? '✓ Di Dalam Sasaran (1,5%–3,5%)' : '⚠ Di Luar Sasaran BI'}</span></div>
+        </div>`;
+    }
+
+    function selectKatering(idx) {
+      for (let i = 0; i < 3; i++) document.getElementById(`btn-kat-${i}`).classList.toggle('active', i === idx);
+      const k = KATERING_DATA[idx];
+      document.getElementById('katering-output').innerHTML = `
+        <div><span class="stamp ${k.badgeClass}">${k.badge}</span></div>
+        <h4 class="subhead-caslon" style="margin:0;">${k.title}</h4>
+        <p style="margin:0; font-size:0.9rem;">${k.body}</p>
+        <div class="kv-grid">
+          <div class="kv-item"><span class="kv-label">Harga Jual</span><span class="kv-value">${k.harga}</span></div>
+          <div class="kv-item"><span class="kv-label">Jumlah Terjual</span><span class="kv-value">${k.output}</span></div>
+          <div class="kv-item"><span class="kv-label">Kurva AD-AS</span><span class="kv-value">${k.kurva}</span></div>
+        </div>`;
+    }
+
+    function resetTpt() {
+      document.getElementById('in-puk').value = '220.91';
+      document.getElementById('in-ak').value = '155.37';
+      document.getElementById('in-bekerja').value = '147.99';
+      calcTpt();
+    }
+    function calcTpt() {
+      const puk = Number(document.getElementById('in-puk').value) || 1;
+      const ak = Number(document.getElementById('in-ak').value) || 1;
+      const bek = Number(document.getElementById('in-bekerja').value) || 0;
+      const peng = Math.max(0, ak - bek);
+      const bukanAk = Math.max(0, puk - ak);
+      const tpak = (ak / puk) * 100;
+      const tpt = (peng / ak) * 100;
+      document.getElementById('tpt-result').innerHTML = `
+        <div class="kv-grid" style="border-top:0; padding-top:0;">
+          <div class="kv-item"><span class="kv-label">Bukan Angkatan Kerja</span><span class="kv-value">${bukanAk.toFixed(2).replace('.',',')} Juta</span></div>
+          <div class="kv-item"><span class="kv-label">Pengangguran Terbuka</span><span class="kv-value" style="color:var(--crimson);">${peng.toFixed(2).replace('.',',')} Juta</span></div>
+          <div class="kv-item"><span class="kv-label">TPAK (AK ÷ PUK)</span><span class="kv-value" style="color:var(--emerald); font-size:1.15rem;">${tpak.toFixed(2).replace('.',',')}%</span></div>
+          <div class="kv-item"><span class="kv-label">TPT (Penganggur ÷ AK)</span><span class="kv-value" style="color:var(--gold-dark); font-size:1.15rem;">${tpt.toFixed(2).replace('.',',')}%</span></div>
+        </div>`;
+    }
+
+    function selectJigsaw(idx) {
+      for (let i = 0; i < 3; i++) document.getElementById(`jig-tab-${i}`).classList.toggle('active', i === idx);
+      const j = JIGSAW_DATA[idx];
+      document.getElementById('jigsaw-detail').innerHTML = `
+        <div><span class="stamp ${j.badgeClass}">${j.badge}</span></div>
+        <h4 class="subhead-caslon" style="margin:0;">${j.title}</h4>
+        <p style="margin:0; font-size:0.9rem;">${j.body}</p>
+        <div class="kv-grid">
+          <div class="kv-item"><span class="kv-label">Bukti Data Empiris</span><span class="kv-value" style="font-weight:500;">${j.data}</span></div>
+          <div class="kv-item"><span class="kv-label">Fokus Solusi</span><span class="kv-value" style="font-weight:500;">${j.solusi}</span></div>
+        </div>`;
+    }
+
+    function selectPhillips(idx, btn) {
+      if (btn) { btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      document.getElementById('svg-srpc').setAttribute('opacity', idx === 0 || idx === 2 ? '1' : '0.25');
+      document.getElementById('svg-lrpc').setAttribute('opacity', idx === 1 ? '1' : '0.3');
+      document.getElementById('svg-stag').setAttribute('opacity', idx === 2 ? '1' : '0.15');
+      document.getElementById('svg-stag-lbl').setAttribute('opacity', idx === 2 ? '1' : '0.15');
+      document.getElementById('svg-flat').setAttribute('opacity', idx === 3 ? '1' : '0.15');
+      document.getElementById('svg-flat-lbl').setAttribute('opacity', idx === 3 ? '1' : '0.15');
+      document.getElementById('phillips-hint').innerHTML = PHILLIPS_HINTS[idx];
+    }
+
+    function calcMultiplier() {
+      const b = Number(document.getElementById('slider-mpc').value);
+      const dg = Number(document.getElementById('in-dg').value) || 0;
+      const dtr = Number(document.getElementById('in-dtr').value) || 0;
+      const dtx = Number(document.getElementById('in-dtx').value) || 0;
+      document.getElementById('mpc-val-lbl').textContent = b.toFixed(2).replace('.', ',');
+      const kG = 1 / (1 - b), kTr = b / (1 - b), kTx = -b / (1 - b);
+      const yG = dg * kG, yTr = dtr * kTr, yTx = dtx * kTx;
+      const total = yG + yTr + yTx;
+      document.getElementById('multiplier-cards').innerHTML = `
+        <article class="figure-card"><span class="figure-kicker">1. Belanja Langsung (ΔG)</span><span class="figure-value" style="color:var(--emerald);">+Rp${yG.toFixed(0)} T</span><span class="figure-delta positive">Pengganda: ${kG.toFixed(2).replace('.',',')}×</span></article>
+        <article class="figure-card"><span class="figure-kicker">2. Transfer / Bansos (ΔTr)</span><span class="figure-value">+Rp${yTr.toFixed(0)} T</span><span class="figure-delta">Pengganda: ${kTr.toFixed(2).replace('.',',')}×</span></article>
+        <article class="figure-card"><span class="figure-kicker">3. Perubahan Pajak (ΔTx)</span><span class="figure-value" style="color:var(--crimson);">Rp${yTx.toFixed(0)} T</span><span class="figure-delta negative">Pengganda: ${kTx.toFixed(2).replace('.',',')}×</span></article>`;
+      document.getElementById('multiplier-total').innerHTML = `<strong>Total Dampak Bersih ke PDB (ΔY Total):</strong> <span style="color:${total>=0?'var(--emerald)':'var(--crimson)'}; font-weight:700;">${total>=0?'+':''}Rp${total.toFixed(1).replace('.',',')} Triliun</span>`;
+    }
+
+    function selectCyclePhase(idx) { document.getElementById('cycle-hint').innerHTML = CYCLE_HINTS[idx]; }
+    function selectMitigasi(idx) {
+      for (let i = 0; i < 4; i++) document.getElementById(`mit-tab-${i}`).classList.toggle('active', i === idx);
+      const m = MITIGASI_DATA[idx];
+      document.getElementById('mitigasi-detail').innerHTML = `<div><span class="stamp positive">${m.tag}</span></div><h4 class="subhead-caslon" style="margin:0;">${m.title}</h4><p style="margin:0; font-size:0.9rem;">${m.body}</p>`;
+    }
+
+    function setTimerPreset(mins, lbl) {
+      stopTimer();
+      timerPreset = mins; timerLabel = lbl; timerSeconds = mins * 60;
+      document.getElementById('timer-label').textContent = `Timer Roleplay Kelas (${lbl} · ${mins} Menit)`;
+      updateTimerDisplay();
+    }
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60), s = timerSeconds % 60;
+      const el = document.getElementById('timer-display');
+      el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      el.classList.toggle('urgent', timerSeconds <= 60);
+    }
+    function toggleTimer() {
+      if (timerInterval) { stopTimer(); }
+      else {
+        document.getElementById('btn-timer-toggle').textContent = '⏸ Jeda';
+        timerInterval = setInterval(() => { if (timerSeconds > 0) { timerSeconds--; updateTimerDisplay(); } else stopTimer(); }, 1000);
+      }
+    }
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      const b = document.getElementById('btn-timer-toggle');
+      if (b) b.textContent = '▶ Mulai';
+    }
+    function addTimerMinute() { timerSeconds += 60; updateTimerDisplay(); }
+    function resetTimer() { stopTimer(); timerSeconds = timerPreset * 60; updateTimerDisplay(); }
+
+    /* ==========================================================================
+       6. QUIZ, CHECKLIST & GLOSSARY
+       ========================================================================== */
+    function filterQuiz(topic, btn) {
+      activeQuizFilter = topic;
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderQuiz();
+    }
+    function renderQuiz() {
+      const cont = document.getElementById('quiz-container');
+      const items = QUIZ_DATA.map((q, idx) => ({ ...q, idx })).filter(q => activeQuizFilter === 'all' || q.topic === activeQuizFilter);
+      cont.innerHTML = items.map(item => {
+        const picked = quizAnswers[item.idx];
+        const optsHtml = item.opts.map((opt, oi) => {
+          let cls = '';
+          if (picked !== undefined) { if (oi === item.ans) cls = 'correct'; else if (oi === picked) cls = 'wrong'; }
+          return `<button type="button" class="quiz-opt ${cls}" ${picked !== undefined ? 'disabled' : ''} onclick="answerQuiz(${item.idx}, ${oi})">${opt}</button>`;
+        }).join('');
+        return `<div class="quiz-card">
+          <p class="quiz-q">${item.q}</p>
+          <div class="quiz-opts">${optsHtml}</div>
+          <div class="quiz-rationale ${picked !== undefined ? 'show' : ''}"><strong>${picked === item.ans ? '✓ Tepat!' : '✕ Kurang tepat.'}</strong> ${item.why}</div>
+        </div>`;
+      }).join('');
+      const score = Object.keys(quizAnswers).filter(k => quizAnswers[k] === QUIZ_DATA[k].ans).length;
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${score} / ${QUIZ_DATA.length}`;
+    }
+    function answerQuiz(qi, oi) { quizAnswers[qi] = oi; renderQuiz(); }
+    function resetQuiz() { quizAnswers = {}; renderQuiz(); }
+
+    function renderChecklist() {
+      let done = 0;
+      document.getElementById('cpmk-checklist').innerHTML = CPMK_ITEMS.map((t, i) => {
+        const c = Boolean(appState.checklist[i]);
+        if (c) done++;
+        return `<label class="check-item ${c ? 'checked' : ''}"><input type="checkbox" ${c ? 'checked' : ''} onchange="toggleChk(${i}, this.checked)"><span>${t}</span></label>`;
+      }).join('');
+      document.getElementById('chk-progress-badge').textContent = `${done} / ${CPMK_ITEMS.length} Selesai`;
+      document.getElementById('chk-progress-bar').style.width = `${Math.round((done / CPMK_ITEMS.length) * 100)}%`;
+    }
+    function toggleChk(i, c) { appState.checklist[i] = c; renderChecklist(); persistState(); document.getElementById('save-status').textContent = 'Progres tersimpan.'; }
+    function saveStudyNotes(v) { appState.notes = v; persistState(); document.getElementById('save-status').textContent = 'Catatan tersimpan.'; }
+    function exportStudyNotes() {
+      const lines = [
+        'CATATAN BELAJAR PENGANTAR EKONOMI MAKRO PASCA-UTS (PERTEMUAN 9–15)',
+        'Prodi S-1 Manajemen Bisnis Syariah — FEBI UIN Antasari Banjarmasin',
+        '',
+        'Checklist Penguasaan 7 Sub-CPMK:',
+        ...CPMK_ITEMS.map((t, i) => `[${appState.checklist[i] ? 'X' : ' '}] ${t}`),
+        '',
+        'Catatan Pribadi:',
+        appState.notes || '(Belum ada catatan)'
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'catatan-ekonomi-makro-p9-p15.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function setGlossaryCat(cat, btn) {
+      activeGlossCat = cat;
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGlossary();
+    }
+    function renderGlossary() {
+      const q = (document.getElementById('glossary-search').value || '').toLowerCase().trim();
+      const entries = Object.entries(GLOSSARY).filter(([, v]) => (activeGlossCat === 'all' || v.cat === activeGlossCat) && (!q || v.term.toLowerCase().includes(q) || v.exp.toLowerCase().includes(q) || v.desc.toLowerCase().includes(q)));
+      document.getElementById('glossary-grid').innerHTML = entries.length ? entries.map(([k, v]) => `
+        <article class="gloss-card" id="gloss-${k}">
+          <div><span class="stamp">${v.cat}</span></div>
+          <h4 class="gloss-term">${v.term}</h4>
+          <div class="gloss-exp">${v.exp}</div>
+          <p class="gloss-desc">${v.desc}</p>
+        </article>`).join('') : '<p style="color:var(--ink-muted);">Tidak ada istilah yang cocok.</p>';
+    }
+
+    /* ==========================================================================
+       7. CHARTS (AUTO-ADAPT LIGHT/DARK)
+       ========================================================================== */
+    function tok(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+    function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+    function initAllCharts() {
+      if (typeof Chart === 'undefined') return;
+      const c1 = tok('--data-1'), c2 = tok('--data-2'), c3 = tok('--data-3'), c4 = tok('--data-4');
+      const grid = tok('--outline-soft'), ink = tok('--ink'), muted = tok('--ink-muted');
+      const commonOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: ink, font: { size: 11 } } } },
+        scales: {
+          x: { grid: { color: grid }, ticks: { color: muted, font: { size: 11 } } },
+          y: { grid: { color: grid }, ticks: { color: muted, font: { size: 11 } } }
+        }
+      };
+
+      renderP9Chart();
+
+      destroyChart('biRate');
+      charts.biRate = new Chart(document.getElementById('biRateChart'), {
+        type: 'line',
+        data: {
+          labels: ['Jan–Apr', 'Mei', '9 Jun', '18 Jun', 'Jul–Sep', 'Okt 2026'],
+          datasets: [
+            { label: 'Lending Facility (%)', data: [5.50, 6.00, 6.25, 6.50, 6.50, 6.50], borderColor: c4, borderDash: [5,4], tension: 0.2 },
+            { label: 'BI-Rate (%)', data: [4.75, 5.25, 5.50, 5.75, 5.75, 5.75], borderColor: c1, borderWidth: 3, tension: 0.2 },
+            { label: 'Deposit Facility (%)', data: [3.75, 4.25, 4.50, 4.75, 4.75, 5.00], borderColor: c3, borderWidth: 2.5, tension: 0.2 }
+          ]
+        },
+        options: commonOpts
+      });
+
+      destroyChart('inflasi');
+      charts.inflasi = new Chart(document.getElementById('inflasiChart'), {
+        type: 'line',
+        data: {
+          labels: ['2021', '2022', '2023', 'Q1 2024', 'Q2 2024', 'Q3 2024', 'Des 2024'],
+          datasets: [
+            { label: 'IHK Umum (%)', data: [1.87, 5.51, 2.61, 3.05, 2.51, 1.40, 1.57], borderColor: c1, borderWidth: 3, tension: 0.25 },
+            { label: 'Inflasi Inti (%)', data: [1.56, 3.36, 1.80, 1.77, 1.90, 2.09, 2.26], borderColor: c3, borderWidth: 2, tension: 0.25 },
+            { label: 'Volatile Food (%)', data: [3.20, 5.61, 6.73, 10.33, 5.96, 1.43, 0.12], borderColor: c2, borderWidth: 2.5, tension: 0.25 },
+            { label: 'Administered Prices (%)', data: [1.79, 13.34, 1.72, 1.39, 1.68, 1.40, 0.56], borderColor: c4, borderWidth: 2, borderDash: [4,3], tension: 0.25 }
+          ]
+        },
+        options: commonOpts
+      });
+
+      destroyChart('apbn');
+      charts.apbn = new Chart(document.getElementById('apbnChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Pendapatan', 'Perpajakan', 'PNBP', 'Belanja Total', 'BPP', 'Belanja K/L', 'TKD', 'Bunga Utang', 'Defisit'],
+          datasets: [
+            { label: 'APBN 2025 (Rp T)', data: [3005.1, 2490.9, 513.6, 3621.3, 2701.4, 1160.1, 919.9, 552.9, 616.2], backgroundColor: c2, borderRadius: 4 },
+            { label: 'APBN 2026 (Rp T)', data: [3153.6, 2693.7, 459.2, 3842.7, 3149.7, 1510.5, 693.0, 599.4, 689.1], backgroundColor: c1, borderRadius: 4 }
+          ]
+        },
+        options: commonOpts
+      });
+
+      renderP14Chart();
+      renderBpnChart();
+    }
+
+    function switchP9Chart(mode) {
+      p9Mode = mode;
+      document.getElementById('btn-p9-neraca').classList.toggle('active', mode === 'neraca');
+      document.getElementById('btn-p9-pdb').classList.toggle('active', mode === 'pdb');
+      renderP9Chart();
+    }
+    function renderP9Chart() {
+      if (typeof Chart === 'undefined') return;
+      destroyChart('p9');
+      const c1 = tok('--data-1'), c2 = tok('--data-2'), c3 = tok('--data-3'), c4 = tok('--data-4');
+      const grid = tok('--outline-soft'), ink = tok('--ink'), muted = tok('--ink-muted');
+      if (p9Mode === 'neraca') {
+        charts.p9 = new Chart(document.getElementById('p9Chart'), {
+          type: 'bar',
+          data: {
+            labels: ['Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26','Jul 26','Agu 26'],
+            datasets: [
+              { label: 'Neraca Nonmigas (M US$)', data: [3.22, 2.20, 5.21, 3.53, 2.15, 3.04, 3.10, 6.09], backgroundColor: c3, borderRadius: 3 },
+              { label: 'Neraca Migas (M US$)', data: [-2.27, -0.92, -1.89, -3.44, -3.76, -3.49, -2.98, -2.54], backgroundColor: c4, borderRadius: 3 },
+              { type: 'line', label: 'Total Ekspor Bersih NX (M US$)', data: [0.95, 1.27, 3.32, 0.09, -1.61, -0.45, 0.12, 3.55], borderColor: c1, borderWidth: 3, tension: 0.25 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink, font: { size: 11 } } } }, scales: { x: { grid: { color: grid }, ticks: { color: muted } }, y: { grid: { color: grid }, ticks: { color: muted } } } }
+        });
+      } else {
+        charts.p9 = new Chart(document.getElementById('p9Chart'), {
+          type: 'bar',
+          data: {
+            labels: ['Konsumsi RT', 'PMTB (I)', 'Ekspor (X)', 'Impor (−M)', 'Pemerintah (G)', 'LNPRT', 'NX (X−M)'],
+            datasets: [{ label: 'Nilai Nominal Tw II-2026 (Rp Triliun)', data: [3493.5, 1923.7, 1515.5, -1576.3, 496.1, 88.6, -60.8], backgroundColor: [c1, c3, c2, c4, c1, c3, c4], borderRadius: 4 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink, font: { size: 11 } } } }, scales: { x: { grid: { color: grid }, ticks: { color: muted } }, y: { grid: { color: grid }, ticks: { color: muted } } } }
+        });
+      }
+    }
+
+    function switchP14Chart(mode) {
+      p14Mode = mode;
+      document.getElementById('btn-p14-hdi').classList.toggle('active', mode === 'hdi');
+      document.getElementById('btn-p14-life').classList.toggle('active', mode === 'life');
+      renderP14Chart();
+    }
+    function renderP14Chart() {
+      if (typeof Chart === 'undefined') return;
+      destroyChart('hdi');
+      const c1 = tok('--data-1'), c2 = tok('--data-2'), c3 = tok('--data-3'), c4 = tok('--data-4');
+      const grid = tok('--outline-soft'), ink = tok('--ink'), muted = tok('--ink-muted');
+      if (p14Mode === 'hdi') {
+        charts.hdi = new Chart(document.getElementById('hdiChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Sri Lanka', 'Vietnam', 'Indonesia', 'Guinea Khatulistiwa', 'Pantai Gading', 'Pakistan'],
+            datasets: [{ label: 'Skor HDI (UNDP HDR 2025)', data: [0.776, 0.766, 0.728, 0.674, 0.582, 0.544], backgroundColor: [c3, c3, c1, c4, c2, c2], borderRadius: 4 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink } } }, scales: { x: { grid: { color: grid }, ticks: { color: muted } }, y: { min: 0.4, max: 0.85, grid: { color: grid }, ticks: { color: muted } } } }
+        });
+      } else {
+        charts.hdi = new Chart(document.getElementById('hdiChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Guinea Khatulistiwa', 'Vietnam', 'Sri Lanka', 'Indonesia'],
+            datasets: [
+              { label: 'Angka Harapan Hidup (Tahun)', data: [63.7, 74.6, 77.5, 71.1], backgroundColor: c1, borderRadius: 4 },
+              { label: 'Harapan Lama Sekolah (Tahun)', data: [12.5, 15.5, 13.1, 13.3], backgroundColor: c2, borderRadius: 4 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink } } }, scales: { x: { grid: { color: grid }, ticks: { color: muted } }, y: { grid: { color: grid }, ticks: { color: muted } } } }
+        });
+      }
+    }
+
+    function switchBpnChart(mode) {
+      bpnMode = mode;
+      document.getElementById('btn-bpn-1').classList.toggle('active', mode === 'makro');
+      document.getElementById('btn-bpn-2').classList.toggle('active', mode === 'keu');
+      renderBpnChart();
+    }
+    function renderBpnChart() {
+      if (typeof Chart === 'undefined') return;
+      destroyChart('bpn');
+      const c1 = tok('--data-1'), c2 = tok('--data-2'), c3 = tok('--data-3'), c4 = tok('--data-4');
+      const grid = tok('--outline-soft'), ink = tok('--ink'), muted = tok('--ink-muted');
+      const labels = ['Q1 25', 'Q2 25', 'Q3 25', 'Q4 25', 'Q1 26', 'Q2 26', 'Q3 26'];
+      const datasets = bpnMode === 'makro' ? [
+        { label: 'PDB Riil (% YoY)', data: [5.12, 5.20, 4.65, 3.10, 1.25, -0.45, -1.15], borderColor: c3, borderWidth: 3, tension: 0.25 },
+        { label: 'Inflasi IHK (% YoY)', data: [2.65, 3.10, 4.20, 5.15, 5.85, 6.40, 6.80], borderColor: c4, borderWidth: 2.5, tension: 0.25 },
+        { label: 'BI-Rate (%)', data: [5.75, 5.75, 6.25, 6.50, 6.75, 7.00, 7.25], borderColor: c1, borderWidth: 2, borderDash: [4,3], tension: 0.25 }
+      ] : [
+        { label: 'Omzet PT BPN (Rp M)', data: [365, 380, 355, 330, 305, 278, 252], borderColor: c1, borderWidth: 3, tension: 0.25 },
+        { label: 'Saldo Kas (Rp M)', data: [92, 95.5, 81, 64.5, 46, 29.5, 16.8], borderColor: c4, borderWidth: 2.5, tension: 0.25 },
+        { label: 'Inventory Days (Hari)', data: [38, 40, 48, 56, 65, 74, 83], borderColor: c2, borderWidth: 2.5, borderDash: [4,3], tension: 0.25 }
+      ];
+      charts.bpn = new Chart(document.getElementById('bpnChart'), {
+        type: 'line',
+        data: { labels, datasets },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink, font: { size: 11 } } } }, scales: { x: { grid: { color: grid }, ticks: { color: muted } }, y: { grid: { color: grid }, ticks: { color: muted } } } }
+      });
+    }
+
+    /* ==========================================================================
+       8. SCROLL PROGRESS, SCROLL-SPY & INIT
+       ========================================================================== */
+    function handleScroll() {
+      const st = window.scrollY;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('reading-progress').style.width = `${dh > 0 ? Math.min(100, (st / dh) * 100) : 0}%`;
+      document.getElementById('back-to-top').classList.toggle('show', st > 420);
+      let cur = 'p9';
+      document.querySelectorAll('main section[id]').forEach(s => { if (st >= s.offsetTop - 130) cur = s.id; });
+      document.querySelectorAll('#nav-links .toc-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme();
+      document.body.classList.toggle('footnotes-minimal', appState.footnotesMinimal);
+      document.getElementById('btn-toggle-footnotes').classList.toggle('active-toggle', !appState.footnotesMinimal);
+      document.getElementById('study-notes').value = appState.notes || '';
+
+      numberInlineTerms();
+      loadPreset4Sektor(0);
+      selectMtkm(0);
+      calcIhk1();
+      calcIhk2();
+      selectKatering(0);
+      calcTpt();
+      selectJigsaw(0);
+      selectPhillips(0);
+      calcMultiplier();
+      selectCyclePhase(0);
+      selectMitigasi(0);
+      renderQuiz();
+      renderChecklist();
+      renderGlossary();
+
+      const secs = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.05 });
+        secs.forEach(s => obs.observe(s));
+      } else secs.forEach(s => s.classList.add('visible'));
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+    });
+  </script>
+</body>
+</html>
